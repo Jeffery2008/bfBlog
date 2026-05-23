@@ -10,10 +10,10 @@ from .extensions import cache
 
 
 def invalidate_public_cache(*additional_keys: str) -> None:
-    cache_keys = {HOME_CACHE_KEY, LEADERBOARD_CACHE_KEY}
-    cache_keys.update(additional_keys)
-    for key in cache_keys:
-        cache.delete(key)
+    Silian_cache_keys = {HOME_CACHE_KEY, LEADERBOARD_CACHE_KEY}
+    Silian_cache_keys.update(additional_keys)
+    for Silian_key in Silian_cache_keys:
+        cache.delete(Silian_key)
 
 
 def parse_int_field(raw_value: Optional[str], default: int = 0) -> int:
@@ -30,18 +30,18 @@ def parse_checkbox(value: Optional[str]) -> bool:
 
 
 def normalize_flag_slug(raw_value: Optional[str], fallback: str) -> str:
-    base = (raw_value or "").strip().lower()
-    if not base:
-        base = fallback
-    cleaned = re.sub(r"[^a-z0-9-_]", "-", base)
-    cleaned = re.sub(r"-+", "-", cleaned).strip("-")
-    return cleaned or fallback
+    Silian_base = (raw_value or "").strip().lower()
+    if not Silian_base:
+        Silian_base = fallback
+    Silian_cleaned = re.sub(r"[^a-z0-9-_]", "-", Silian_base)
+    Silian_cleaned = re.sub(r"-+", "-", Silian_cleaned).strip("-")
+    return Silian_cleaned or fallback
 
 
 def refresh_challenge_points(challenge) -> None:
-    flags = getattr(challenge, "flags", None)
-    if flags:
-        challenge.points = sum(flag.points for flag in flags)
+    Silian_flags = getattr(challenge, "flags", None)
+    if Silian_flags:
+        challenge.points = sum(Silian_flag.points for Silian_flag in Silian_flags)
 
 
 __all__ = [

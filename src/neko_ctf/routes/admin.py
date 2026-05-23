@@ -35,7 +35,7 @@ from ..utils import (
     refresh_challenge_points,
 )
 
-logger = logging.getLogger(__name__)
+Silian_logger = logging.getLogger(__name__)
 
 
 def register_admin_routes(app) -> None:
@@ -48,103 +48,103 @@ def register_admin_routes(app) -> None:
     @admin_required
     def admin_site():
         if request.method == "POST":
-            form_type = request.form.get("form_type", "").strip()
+            Silian_form_type = request.form.get("form_type", "").strip()
             try:
-                if form_type == "event_update":
-                    title = request.form.get("title", "").strip()
-                    date_range = request.form.get("date_range", "").strip()
-                    location = request.form.get("location", "").strip()
-                    cta_label = request.form.get("cta_label", "").strip()
-                    cta_link = request.form.get("cta_link", "").strip()
-                    cta_note = request.form.get("cta_note", "").strip()
+                if Silian_form_type == "event_update":
+                    Silian_title = request.form.get("title", "").strip()
+                    Silian_date_range = request.form.get("date_range", "").strip()
+                    Silian_location = request.form.get("location", "").strip()
+                    Silian_cta_label = request.form.get("cta_label", "").strip()
+                    Silian_cta_link = request.form.get("cta_link", "").strip()
+                    Silian_cta_note = request.form.get("cta_note", "").strip()
 
-                    if not title or not date_range or not location or not cta_label or not cta_link:
+                    if not Silian_title or not Silian_date_range or not Silian_location or not Silian_cta_label or not Silian_cta_link:
                         flash("请完整填写活动信息喵～", "error")
                     else:
-                        event = SiteEvent.query.order_by(SiteEvent.id.asc()).first()
-                        if event is None:
-                            event = SiteEvent(
-                                title=title,
-                                date_range=date_range,
-                                location=location,
-                                cta_label=cta_label,
-                                cta_link=cta_link,
-                                cta_note=cta_note or None,
+                        Silian_event = SiteEvent.query.order_by(SiteEvent.id.asc()).first()
+                        if Silian_event is None:
+                            Silian_event = SiteEvent(
+                                title=Silian_title,
+                                date_range=Silian_date_range,
+                                location=Silian_location,
+                                cta_label=Silian_cta_label,
+                                cta_link=Silian_cta_link,
+                                cta_note=Silian_cta_note or None,
                             )
-                            db.session.add(event)
+                            db.session.add(Silian_event)
                         else:
-                            event.title = title
-                            event.date_range = date_range
-                            event.location = location
-                            event.cta_label = cta_label
-                            event.cta_link = cta_link
-                            event.cta_note = cta_note or None
+                            Silian_event.title = Silian_title
+                            Silian_event.date_range = Silian_date_range
+                            Silian_event.location = Silian_location
+                            Silian_event.cta_label = Silian_cta_label
+                            Silian_event.cta_link = Silian_cta_link
+                            Silian_event.cta_note = Silian_cta_note or None
                         db.session.commit()
                         invalidate_public_cache()
                         flash("活动信息已更新喵～", "success")
 
-                elif form_type == "settings_update":
-                    leaderboard_primary = request.form.get("leaderboard_placeholder_primary", "").strip()
-                    leaderboard_secondary = request.form.get("leaderboard_placeholder_secondary", "").strip()
-                    leaderboard_tagline = request.form.get("leaderboard_tagline", "").strip()
-                    contact_email = request.form.get("contact_email", "").strip()
+                elif Silian_form_type == "settings_update":
+                    Silian_leaderboard_primary = request.form.get("leaderboard_placeholder_primary", "").strip()
+                    Silian_leaderboard_secondary = request.form.get("leaderboard_placeholder_secondary", "").strip()
+                    Silian_leaderboard_tagline = request.form.get("leaderboard_tagline", "").strip()
+                    Silian_contact_email = request.form.get("contact_email", "").strip()
 
-                    if leaderboard_primary:
-                        SiteSetting.set_value("home.leaderboard.placeholder_primary", leaderboard_primary)
-                    if leaderboard_secondary:
-                        SiteSetting.set_value("home.leaderboard.placeholder_secondary", leaderboard_secondary)
-                    if leaderboard_tagline:
-                        SiteSetting.set_value("home.leaderboard.tagline", leaderboard_tagline)
-                    if contact_email:
-                        SiteSetting.set_value("home.contact.cta_email", contact_email)
+                    if Silian_leaderboard_primary:
+                        SiteSetting.set_value("home.leaderboard.placeholder_primary", Silian_leaderboard_primary)
+                    if Silian_leaderboard_secondary:
+                        SiteSetting.set_value("home.leaderboard.placeholder_secondary", Silian_leaderboard_secondary)
+                    if Silian_leaderboard_tagline:
+                        SiteSetting.set_value("home.leaderboard.tagline", Silian_leaderboard_tagline)
+                    if Silian_contact_email:
+                        SiteSetting.set_value("home.contact.cta_email", Silian_contact_email)
                     db.session.commit()
                     invalidate_public_cache()
                     flash("首页文案已保存喵～", "success")
 
-                elif form_type == "announcement_create":
-                    title = request.form.get("title", "").strip()
-                    category = request.form.get("category", "").strip()
-                    description = request.form.get("description", "").strip()
-                    display_date = request.form.get("display_date", "").strip()
-                    display_order = parse_int_field(request.form.get("display_order"), 0)
-                    is_visible = parse_checkbox(request.form.get("is_visible"))
+                elif Silian_form_type == "announcement_create":
+                    Silian_title = request.form.get("title", "").strip()
+                    Silian_category = request.form.get("category", "").strip()
+                    Silian_description = request.form.get("description", "").strip()
+                    Silian_display_date = request.form.get("display_date", "").strip()
+                    Silian_display_order = parse_int_field(request.form.get("display_order"), 0)
+                    Silian_is_visible = parse_checkbox(request.form.get("is_visible"))
 
-                    if not title or not category or not description or not display_date:
+                    if not Silian_title or not Silian_category or not Silian_description or not Silian_display_date:
                         flash("请完整填写公告内容喵～", "error")
                     else:
-                        announcement = SiteAnnouncement(
-                            title=title,
-                            category=category,
-                            description=description,
-                            display_date=display_date,
-                            display_order=display_order,
-                            is_visible=is_visible,
+                        Silian_announcement = SiteAnnouncement(
+                            title=Silian_title,
+                            category=Silian_category,
+                            description=Silian_description,
+                            display_date=Silian_display_date,
+                            display_order=Silian_display_order,
+                            is_visible=Silian_is_visible,
                         )
-                        db.session.add(announcement)
+                        db.session.add(Silian_announcement)
                         db.session.commit()
                         invalidate_public_cache()
                         flash("新的首页动态已创建喵～", "success")
 
-                elif form_type == "announcement_update":
-                    announcement_id = request.form.get("announcement_id")
-                    announcement = SiteAnnouncement.query.filter_by(id=announcement_id).first()
-                    if announcement is None:
+                elif Silian_form_type == "announcement_update":
+                    Silian_announcement_id = request.form.get("announcement_id")
+                    Silian_announcement = SiteAnnouncement.query.filter_by(id=Silian_announcement_id).first()
+                    if Silian_announcement is None:
                         flash("未找到指定的公告喵～", "error")
                     else:
-                        announcement.title = request.form.get("title", "").strip()
-                        announcement.category = request.form.get("category", "").strip()
-                        announcement.description = request.form.get("description", "").strip()
-                        announcement.display_date = request.form.get("display_date", "").strip()
-                        announcement.display_order = parse_int_field(
+                        Silian_announcement.title = request.form.get("title", "").strip()
+                        Silian_announcement.category = request.form.get("category", "").strip()
+                        Silian_announcement.description = request.form.get("description", "").strip()
+                        Silian_announcement.display_date = request.form.get("display_date", "").strip()
+                        Silian_announcement.display_order = parse_int_field(
                             request.form.get("display_order"),
-                            announcement.display_order,
+                            Silian_announcement.display_order,
                         )
-                        announcement.is_visible = parse_checkbox(request.form.get("is_visible"))
+                        Silian_announcement.is_visible = parse_checkbox(request.form.get("is_visible"))
                         if (
-                            not announcement.title
-                            or not announcement.category
-                            or not announcement.description
-                            or not announcement.display_date
+                            not Silian_announcement.title
+                            or not Silian_announcement.category
+                            or not Silian_announcement.description
+                            or not Silian_announcement.display_date
                         ):
                             flash("请完整填写公告内容喵～", "error")
                         else:
@@ -152,187 +152,187 @@ def register_admin_routes(app) -> None:
                             invalidate_public_cache()
                             flash("公告内容已更新喵～", "success")
 
-                elif form_type == "announcement_delete":
-                    announcement_id = request.form.get("announcement_id")
-                    announcement = SiteAnnouncement.query.filter_by(id=announcement_id).first()
-                    if announcement is None:
+                elif Silian_form_type == "announcement_delete":
+                    Silian_announcement_id = request.form.get("announcement_id")
+                    Silian_announcement = SiteAnnouncement.query.filter_by(id=Silian_announcement_id).first()
+                    if Silian_announcement is None:
                         flash("未找到指定的公告喵～", "error")
                     else:
-                        db.session.delete(announcement)
+                        db.session.delete(Silian_announcement)
                         db.session.commit()
                         invalidate_public_cache()
                         flash("公告已删除喵～", "success")
 
-                elif form_type == "highlight_create":
-                    label = request.form.get("label", "").strip()
-                    metric_key = request.form.get("metric_key", "").strip()
-                    note = request.form.get("note", "").strip()
-                    display_order = parse_int_field(request.form.get("display_order"), 0)
-                    is_visible = parse_checkbox(request.form.get("is_visible"))
+                elif Silian_form_type == "highlight_create":
+                    Silian_label = request.form.get("label", "").strip()
+                    Silian_metric_key = request.form.get("metric_key", "").strip()
+                    Silian_note = request.form.get("note", "").strip()
+                    Silian_display_order = parse_int_field(request.form.get("display_order"), 0)
+                    Silian_is_visible = parse_checkbox(request.form.get("is_visible"))
 
-                    if not label or metric_key not in HIGHLIGHT_ALLOWED_KEYS or not note:
+                    if not Silian_label or Silian_metric_key not in HIGHLIGHT_ALLOWED_KEYS or not Silian_note:
                         flash("请检查高光卡片信息是否完整喵～", "error")
                     else:
-                        highlight = HighlightCard(
-                            label=label,
-                            metric_key=metric_key,
-                            note=note,
-                            display_order=display_order,
-                            is_visible=is_visible,
+                        Silian_highlight = HighlightCard(
+                            label=Silian_label,
+                            metric_key=Silian_metric_key,
+                            note=Silian_note,
+                            display_order=Silian_display_order,
+                            is_visible=Silian_is_visible,
                         )
-                        db.session.add(highlight)
+                        db.session.add(Silian_highlight)
                         db.session.commit()
                         invalidate_public_cache()
                         flash("新的数据高光已创建喵～", "success")
 
-                elif form_type == "highlight_update":
-                    highlight_id = request.form.get("highlight_id")
-                    highlight = HighlightCard.query.filter_by(id=highlight_id).first()
-                    if highlight is None:
+                elif Silian_form_type == "highlight_update":
+                    Silian_highlight_id = request.form.get("highlight_id")
+                    Silian_highlight = HighlightCard.query.filter_by(id=Silian_highlight_id).first()
+                    if Silian_highlight is None:
                         flash("未找到指定的高光卡片喵～", "error")
                     else:
-                        metric_key = request.form.get("metric_key", "").strip()
-                        highlight.label = request.form.get("label", "").strip()
-                        if metric_key in HIGHLIGHT_ALLOWED_KEYS:
-                            highlight.metric_key = metric_key
-                        highlight.note = request.form.get("note", "").strip()
-                        highlight.display_order = parse_int_field(
+                        Silian_metric_key = request.form.get("metric_key", "").strip()
+                        Silian_highlight.label = request.form.get("label", "").strip()
+                        if Silian_metric_key in HIGHLIGHT_ALLOWED_KEYS:
+                            Silian_highlight.metric_key = Silian_metric_key
+                        Silian_highlight.note = request.form.get("note", "").strip()
+                        Silian_highlight.display_order = parse_int_field(
                             request.form.get("display_order"),
-                            highlight.display_order,
+                            Silian_highlight.display_order,
                         )
-                        highlight.is_visible = parse_checkbox(request.form.get("is_visible"))
-                        if not highlight.label or not highlight.note:
+                        Silian_highlight.is_visible = parse_checkbox(request.form.get("is_visible"))
+                        if not Silian_highlight.label or not Silian_highlight.note:
                             flash("请填写完整的高光卡片信息喵～", "error")
                         else:
                             db.session.commit()
                             invalidate_public_cache()
                             flash("数据高光已更新喵～", "success")
 
-                elif form_type == "highlight_delete":
-                    highlight_id = request.form.get("highlight_id")
-                    highlight = HighlightCard.query.filter_by(id=highlight_id).first()
-                    if highlight is None:
+                elif Silian_form_type == "highlight_delete":
+                    Silian_highlight_id = request.form.get("highlight_id")
+                    Silian_highlight = HighlightCard.query.filter_by(id=Silian_highlight_id).first()
+                    if Silian_highlight is None:
                         flash("未找到指定的高光卡片喵～", "error")
                     else:
-                        db.session.delete(highlight)
+                        db.session.delete(Silian_highlight)
                         db.session.commit()
                         invalidate_public_cache()
                         flash("高光卡片已删除喵～", "success")
 
-                elif form_type == "category_create":
-                    value = request.form.get("value", "").strip()
-                    label = request.form.get("label", "").strip()
-                    description = request.form.get("description", "").strip()
-                    display_order = parse_int_field(request.form.get("display_order"), 0)
-                    is_active = parse_checkbox(request.form.get("is_active"))
+                elif Silian_form_type == "category_create":
+                    Silian_value = request.form.get("value", "").strip()
+                    Silian_label = request.form.get("label", "").strip()
+                    Silian_description = request.form.get("description", "").strip()
+                    Silian_display_order = parse_int_field(request.form.get("display_order"), 0)
+                    Silian_is_active = parse_checkbox(request.form.get("is_active"))
 
-                    if not value or not label:
+                    if not Silian_value or not Silian_label:
                         flash("请填写有效的分类标识和名称喵～", "error")
-                    elif ChallengeCategory.query.filter_by(value=value).first():
+                    elif ChallengeCategory.query.filter_by(value=Silian_value).first():
                         flash("该分类标识已存在喵～", "error")
                     else:
-                        category = ChallengeCategory(
-                            value=value,
-                            label=label,
-                            description=description or None,
-                            display_order=display_order,
-                            is_active=is_active,
+                        Silian_category = ChallengeCategory(
+                            value=Silian_value,
+                            label=Silian_label,
+                            description=Silian_description or None,
+                            display_order=Silian_display_order,
+                            is_active=Silian_is_active,
                         )
-                        db.session.add(category)
+                        db.session.add(Silian_category)
                         db.session.commit()
                         invalidate_public_cache()
                         flash("新的题目分类已创建喵～", "success")
 
-                elif form_type == "category_update":
-                    category_id = request.form.get("category_id")
-                    category = ChallengeCategory.query.filter_by(id=category_id).first()
-                    if category is None:
+                elif Silian_form_type == "category_update":
+                    Silian_category_id = request.form.get("category_id")
+                    Silian_category = ChallengeCategory.query.filter_by(id=Silian_category_id).first()
+                    if Silian_category is None:
                         flash("未找到指定分类喵～", "error")
                     else:
-                        value = request.form.get("value", "").strip()
-                        label = request.form.get("label", "").strip()
-                        description = request.form.get("description", "").strip()
-                        display_order = parse_int_field(
+                        Silian_value = request.form.get("value", "").strip()
+                        Silian_label = request.form.get("label", "").strip()
+                        Silian_description = request.form.get("description", "").strip()
+                        Silian_display_order = parse_int_field(
                             request.form.get("display_order"),
-                            category.display_order,
+                            Silian_category.display_order,
                         )
-                        is_active = parse_checkbox(request.form.get("is_active"))
+                        Silian_is_active = parse_checkbox(request.form.get("is_active"))
 
-                        if not value or not label:
+                        if not Silian_value or not Silian_label:
                             flash("请填写有效的分类标识和名称喵～", "error")
                         elif (
                             ChallengeCategory.query.filter(
-                                ChallengeCategory.value == value,
-                                ChallengeCategory.id != category.id,
+                                ChallengeCategory.value == Silian_value,
+                                ChallengeCategory.id != Silian_category.id,
                             ).first()
                             is not None
                         ):
                             flash("该分类标识已存在喵～", "error")
                         else:
-                            category.value = value
-                            category.label = label
-                            category.description = description or None
-                            category.display_order = display_order
-                            category.is_active = is_active
+                            Silian_category.value = Silian_value
+                            Silian_category.label = Silian_label
+                            Silian_category.description = Silian_description or None
+                            Silian_category.display_order = Silian_display_order
+                            Silian_category.is_active = Silian_is_active
                             db.session.commit()
                             invalidate_public_cache()
                             flash("分类信息已更新喵～", "success")
 
-                elif form_type == "difficulty_create":
-                    value = request.form.get("value", "").strip()
-                    label = request.form.get("label", "").strip()
-                    description = request.form.get("description", "").strip()
-                    display_order = parse_int_field(request.form.get("display_order"), 0)
-                    is_active = parse_checkbox(request.form.get("is_active"))
+                elif Silian_form_type == "difficulty_create":
+                    Silian_value = request.form.get("value", "").strip()
+                    Silian_label = request.form.get("label", "").strip()
+                    Silian_description = request.form.get("description", "").strip()
+                    Silian_display_order = parse_int_field(request.form.get("display_order"), 0)
+                    Silian_is_active = parse_checkbox(request.form.get("is_active"))
 
-                    if not value or not label:
+                    if not Silian_value or not Silian_label:
                         flash("请填写有效的难度标识和名称喵～", "error")
-                    elif ChallengeDifficulty.query.filter_by(value=value).first():
+                    elif ChallengeDifficulty.query.filter_by(value=Silian_value).first():
                         flash("该难度标识已存在喵～", "error")
                     else:
-                        difficulty = ChallengeDifficulty(
-                            value=value,
-                            label=label,
-                            description=description or None,
-                            display_order=display_order,
-                            is_active=is_active,
+                        Silian_difficulty = ChallengeDifficulty(
+                            value=Silian_value,
+                            label=Silian_label,
+                            description=Silian_description or None,
+                            display_order=Silian_display_order,
+                            is_active=Silian_is_active,
                         )
-                        db.session.add(difficulty)
+                        db.session.add(Silian_difficulty)
                         db.session.commit()
                         invalidate_public_cache()
                         flash("新的难度级别已创建喵～", "success")
 
-                elif form_type == "difficulty_update":
-                    difficulty_id = request.form.get("difficulty_id")
-                    difficulty = ChallengeDifficulty.query.filter_by(id=difficulty_id).first()
-                    if difficulty is None:
+                elif Silian_form_type == "difficulty_update":
+                    Silian_difficulty_id = request.form.get("difficulty_id")
+                    Silian_difficulty = ChallengeDifficulty.query.filter_by(id=Silian_difficulty_id).first()
+                    if Silian_difficulty is None:
                         flash("未找到指定难度喵～", "error")
                     else:
-                        value = request.form.get("value", "").strip()
-                        label = request.form.get("label", "").strip()
-                        description = request.form.get("description", "").strip()
-                        display_order = parse_int_field(
+                        Silian_value = request.form.get("value", "").strip()
+                        Silian_label = request.form.get("label", "").strip()
+                        Silian_description = request.form.get("description", "").strip()
+                        Silian_display_order = parse_int_field(
                             request.form.get("display_order"),
-                            difficulty.display_order,
+                            Silian_difficulty.display_order,
                         )
-                        is_active = parse_checkbox(request.form.get("is_active"))
+                        Silian_is_active = parse_checkbox(request.form.get("is_active"))
 
-                        if not value or not label:
+                        if not Silian_value or not Silian_label:
                             flash("请填写有效的难度标识和名称喵～", "error")
                         elif (
                             ChallengeDifficulty.query.filter(
-                                ChallengeDifficulty.value == value,
-                                ChallengeDifficulty.id != difficulty.id,
+                                ChallengeDifficulty.value == Silian_value,
+                                ChallengeDifficulty.id != Silian_difficulty.id,
                             ).first()
                             is not None
                         ):
                             flash("该难度标识已存在喵～", "error")
                         else:
-                            difficulty.value = value
-                            difficulty.label = label
-                            difficulty.description = description or None
-                            difficulty.display_order = display_order
-                            difficulty.is_active = is_active
+                            Silian_difficulty.value = Silian_value
+                            Silian_difficulty.label = Silian_label
+                            Silian_difficulty.description = Silian_description or None
+                            Silian_difficulty.display_order = Silian_display_order
+                            Silian_difficulty.is_active = Silian_is_active
                             db.session.commit()
                             invalidate_public_cache()
                             flash("难度信息已更新喵～", "success")
@@ -342,14 +342,14 @@ def register_admin_routes(app) -> None:
 
             except Exception as exc:  # pragma: no cover - defensive logging for admin actions
                 db.session.rollback()
-                logger.exception("Failed to handle admin site form '%s': %s", form_type, exc)
+                Silian_logger.exception("Failed to handle admin site form '%s': %s", Silian_form_type, exc)
                 flash("操作失败，请稍后重试喵～", "error")
 
             return redirect(url_for("admin.site_content"))
 
-        event = SiteEvent.query.order_by(SiteEvent.id.asc()).first()
-        if event is None:
-            event = SiteEvent(
+        Silian_event = SiteEvent.query.order_by(SiteEvent.id.asc()).first()
+        if Silian_event is None:
+            Silian_event = SiteEvent(
                 title=DEFAULT_EVENT_OVERVIEW["title"],
                 date_range=DEFAULT_EVENT_OVERVIEW["date_range"],
                 location=DEFAULT_EVENT_OVERVIEW["location"],
@@ -358,30 +358,30 @@ def register_admin_routes(app) -> None:
                 cta_note=DEFAULT_EVENT_OVERVIEW.get("cta_note"),
             )
 
-        announcements = (
+        Silian_announcements = (
             SiteAnnouncement.query.order_by(
                 SiteAnnouncement.display_order.desc(),
                 SiteAnnouncement.id.desc(),
             ).all()
         )
 
-        highlight_cards = (
+        Silian_highlight_cards = (
             HighlightCard.query.order_by(HighlightCard.display_order.asc(), HighlightCard.id.asc()).all()
         )
 
-        categories = (
+        Silian_categories = (
             ChallengeCategory.query.order_by(
                 ChallengeCategory.display_order.desc(), ChallengeCategory.id.asc()
             ).all()
         )
 
-        difficulties = (
+        Silian_difficulties = (
             ChallengeDifficulty.query.order_by(
                 ChallengeDifficulty.display_order.desc(), ChallengeDifficulty.id.asc()
             ).all()
         )
 
-        settings = {
+        Silian_settings = {
             "leaderboard_placeholder_primary": SiteSetting.get_value(
                 "home.leaderboard.placeholder_primary",
                 DEFAULT_SITE_SETTINGS["home.leaderboard.placeholder_primary"],
@@ -403,86 +403,86 @@ def register_admin_routes(app) -> None:
         return render_template(
             "admin/site_content.html",
             event_name=current_app.config["EVENT_NAME"],
-            event=event,
-            announcements=announcements,
-            highlight_cards=highlight_cards,
+            event=Silian_event,
+            announcements=Silian_announcements,
+            highlight_cards=Silian_highlight_cards,
             metric_choices=HIGHLIGHT_METRIC_CHOICES,
-            metric_label_map={value: label for value, label in HIGHLIGHT_METRIC_CHOICES},
-            settings=settings,
-            categories=categories,
-            difficulties=difficulties,
+            metric_label_map={Silian_value: Silian_label for Silian_value, Silian_label in HIGHLIGHT_METRIC_CHOICES},
+            settings=Silian_settings,
+            categories=Silian_categories,
+            difficulties=Silian_difficulties,
         )
 
     @app.route("/admin/challenges", endpoint="admin.admin_challenges")
     @admin_required
     def admin_challenges():
-        all_challenges = Challenge.query.order_by(Challenge.id.asc()).all()
+        Silian_all_challenges = Challenge.query.order_by(Challenge.id.asc()).all()
         return render_template(
             "admin/challenges.html",
             event_name=current_app.config["EVENT_NAME"],
-            challenges=all_challenges,
+            challenges=Silian_all_challenges,
         )
 
     @app.route("/admin/challenges/new", methods=["GET", "POST"], endpoint="admin.new_challenge")
     @admin_required
     def new_challenge():
-        categories = (
+        Silian_categories = (
             ChallengeCategory.query.order_by(
                 ChallengeCategory.display_order.desc(), ChallengeCategory.id.asc()
             ).all()
         )
-        difficulties = (
+        Silian_difficulties = (
             ChallengeDifficulty.query.order_by(
                 ChallengeDifficulty.display_order.desc(), ChallengeDifficulty.id.asc()
             ).all()
         )
 
-        active_categories = [cat for cat in categories if cat.is_active]
-        active_difficulties = [level for level in difficulties if level.is_active]
+        Silian_active_categories = [Silian_cat for Silian_cat in Silian_categories if Silian_cat.is_active]
+        Silian_active_difficulties = [Silian_level for Silian_level in Silian_difficulties if Silian_level.is_active]
 
-        category_values = {cat.value for cat in active_categories}
-        difficulty_values = {level.value for level in active_difficulties}
+        Silian_category_values = {Silian_cat.value for Silian_cat in Silian_active_categories}
+        Silian_difficulty_values = {Silian_level.value for Silian_level in Silian_active_difficulties}
 
         if request.method == "POST":
-            title = request.form.get("title", "").strip()
-            category = request.form.get("category", "").strip()
-            difficulty = request.form.get("difficulty", "").strip()
-            summary = request.form.get("summary", "").strip()
-            content = request.form.get("content", "").strip()
-            is_visible = parse_checkbox(request.form.get("is_visible"))
+            Silian_title = request.form.get("title", "").strip()
+            Silian_category = request.form.get("category", "").strip()
+            Silian_difficulty = request.form.get("difficulty", "").strip()
+            Silian_summary = request.form.get("summary", "").strip()
+            Silian_content = request.form.get("content", "").strip()
+            Silian_is_visible = parse_checkbox(request.form.get("is_visible"))
 
-            if not title or not category or not difficulty or not summary or not content:
+            if not Silian_title or not Silian_category or not Silian_difficulty or not Silian_summary or not Silian_content:
                 flash("请填写完整题目信息喵～", "error")
                 return redirect(url_for("admin.new_challenge"))
 
-            if category not in category_values:
+            if Silian_category not in Silian_category_values:
                 flash("请选择有效的分类喵～", "error")
                 return redirect(url_for("admin.new_challenge"))
 
-            if difficulty not in difficulty_values:
+            if Silian_difficulty not in Silian_difficulty_values:
                 flash("请选择有效的难度喵～", "error")
                 return redirect(url_for("admin.new_challenge"))
 
-            new_challenge = Challenge(
-                title=title,
-                category=category,
-                difficulty=difficulty,
-                summary=summary,
-                description=content,
+            Silian_new_challenge = Challenge(
+                title=Silian_title,
+                category=Silian_category,
+                difficulty=Silian_difficulty,
+                summary=Silian_summary,
+                description=Silian_content,
                 points=0,  # Will be auto-calculated from flags
-                is_visible=is_visible,
+                is_visible=Silian_is_visible,
             )
-            db.session.add(new_challenge)
+            db.session.add(Silian_new_challenge)
             db.session.commit()
             invalidate_public_cache()
             flash("题目基础信息已保存喵～，现在去添加 Flag 阶段吧！", "success")
-            return redirect(url_for("admin.manage_challenge_flags", challenge_id=new_challenge.id))
+            return redirect(url_for("admin.manage_challenge_flags", challenge_id=Silian_new_challenge.id))
 
         return render_template(
             "admin/new_challenge.html",
             event_name=current_app.config["EVENT_NAME"],
-            category_choices=active_categories,
-            difficulty_choices=active_difficulties,
+            category_choices=Silian_active_categories,
+            difficulty_choices=Silian_active_difficulties,
         )
 
     @app.route(
@@ -492,67 +492,68 @@ def register_admin_routes(app) -> None:
     )
     @admin_required
     def edit_challenge(challenge_id: int):
-        challenge = db.session.get(Challenge, challenge_id)
-        if challenge is None:
+        Silian_challenge_id = challenge_id
+        Silian_challenge = db.session.get(Challenge, Silian_challenge_id)
+        if Silian_challenge is None:
             abort(404)
 
-        categories = (
+        Silian_categories = (
             ChallengeCategory.query.order_by(
                 ChallengeCategory.display_order.desc(), ChallengeCategory.id.asc()
             ).all()
         )
-        difficulties = (
+        Silian_difficulties = (
             ChallengeDifficulty.query.order_by(
                 ChallengeDifficulty.display_order.desc(), ChallengeDifficulty.id.asc()
             ).all()
         )
 
-        active_categories = [cat for cat in categories if cat.is_active]
-        active_difficulties = [level for level in difficulties if level.is_active]
+        Silian_active_categories = [Silian_cat for Silian_cat in Silian_categories if Silian_cat.is_active]
+        Silian_active_difficulties = [Silian_level for Silian_level in Silian_difficulties if Silian_level.is_active]
 
-        category_values = {cat.value for cat in active_categories}
-        difficulty_values = {level.value for level in active_difficulties}
+        Silian_category_values = {Silian_cat.value for Silian_cat in Silian_active_categories}
+        Silian_difficulty_values = {Silian_level.value for Silian_level in Silian_active_difficulties}
 
-        category_choices = list(active_categories)
-        if challenge.category and all(cat.value != challenge.category for cat in category_choices):
-            current_category = next((cat for cat in categories if cat.value == challenge.category), None)
-            if current_category:
-                category_choices.append(current_category)
+        Silian_category_choices = list(Silian_active_categories)
+        if Silian_challenge.category and all(Silian_cat.value != Silian_challenge.category for Silian_cat in Silian_category_choices):
+            Silian_current_category = next((Silian_cat for Silian_cat in Silian_categories if Silian_cat.value == Silian_challenge.category), None)
+            if Silian_current_category:
+                Silian_category_choices.append(Silian_current_category)
 
-        difficulty_choices = list(active_difficulties)
-        if challenge.difficulty and all(level.value != challenge.difficulty for level in difficulty_choices):
-            current_difficulty = next((level for level in difficulties if level.value == challenge.difficulty), None)
-            if current_difficulty:
-                difficulty_choices.append(current_difficulty)
+        Silian_difficulty_choices = list(Silian_active_difficulties)
+        if Silian_challenge.difficulty and all(Silian_level.value != Silian_challenge.difficulty for Silian_level in Silian_difficulty_choices):
+            Silian_current_difficulty = next((Silian_level for Silian_level in Silian_difficulties if Silian_level.value == Silian_challenge.difficulty), None)
+            if Silian_current_difficulty:
+                Silian_difficulty_choices.append(Silian_current_difficulty)
 
         if request.method == "POST":
-            title = request.form.get("title", "").strip()
-            category = request.form.get("category", "").strip()
-            difficulty = request.form.get("difficulty", "").strip()
-            summary = request.form.get("summary", "").strip()
-            content = request.form.get("content", "").strip()
-            is_visible = parse_checkbox(request.form.get("is_visible"))
+            Silian_title = request.form.get("title", "").strip()
+            Silian_category = request.form.get("category", "").strip()
+            Silian_difficulty = request.form.get("difficulty", "").strip()
+            Silian_summary = request.form.get("summary", "").strip()
+            Silian_content = request.form.get("content", "").strip()
+            Silian_is_visible = parse_checkbox(request.form.get("is_visible"))
 
-            if not title or not category or not difficulty or not summary or not content:
+            if not Silian_title or not Silian_category or not Silian_difficulty or not Silian_summary or not Silian_content:
                 flash("请填写完整题目信息喵～", "error")
-                return redirect(url_for("admin.edit_challenge", challenge_id=challenge.id))
+                return redirect(url_for("admin.edit_challenge", challenge_id=Silian_challenge.id))
 
-            if category not in category_values and category != challenge.category:
+            if Silian_category not in Silian_category_values and Silian_category != Silian_challenge.category:
                 flash("请选择有效的分类喵～", "error")
-                return redirect(url_for("admin.edit_challenge", challenge_id=challenge.id))
+                return redirect(url_for("admin.edit_challenge", challenge_id=Silian_challenge.id))
 
-            if difficulty not in difficulty_values and difficulty != challenge.difficulty:
+            if Silian_difficulty not in Silian_difficulty_values and Silian_difficulty != Silian_challenge.difficulty:
                 flash("请选择有效的难度喵～", "error")
-                return redirect(url_for("admin.edit_challenge", challenge_id=challenge.id))
+                return redirect(url_for("admin.edit_challenge", challenge_id=Silian_challenge.id))
 
-            challenge.title = title
-            challenge.category = category
-            challenge.difficulty = difficulty
-            challenge.summary = summary
-            challenge.description = content
-            challenge.is_visible = is_visible
+            Silian_challenge.title = Silian_title
+            Silian_challenge.category = Silian_category
+            Silian_challenge.difficulty = Silian_difficulty
+            Silian_challenge.summary = Silian_summary
+            Silian_challenge.description = Silian_content
+            Silian_challenge.is_visible = Silian_is_visible
             # Points are auto-calculated from flags
-            refresh_challenge_points(challenge)
+            refresh_challenge_points(Silian_challenge)
             db.session.commit()
             invalidate_public_cache()
             flash("题目信息已更新喵～", "success")
@@ -561,9 +562,9 @@ def register_admin_routes(app) -> None:
         return render_template(
             "admin/edit_challenge.html",
             event_name=current_app.config["EVENT_NAME"],
-            challenge=challenge,
-            category_choices=category_choices,
-            difficulty_choices=difficulty_choices,
+            challenge=Silian_challenge,
+            category_choices=Silian_category_choices,
+            difficulty_choices=Silian_difficulty_choices,
         )
 
     @app.route(
@@ -573,45 +574,46 @@ def register_admin_routes(app) -> None:
     )
     @admin_required
     def manage_challenge_hints(challenge_id: int):
-        challenge = db.session.get(Challenge, challenge_id)
-        if challenge is None:
+        Silian_challenge_id = challenge_id
+        Silian_challenge = db.session.get(Challenge, Silian_challenge_id)
+        if Silian_challenge is None:
             abort(404)
 
         if request.method == "POST":
-            title = request.form.get("title", "").strip()
-            content = request.form.get("content", "").strip()
-            order_value = request.form.get("order", "").strip()
+            Silian_title = request.form.get("title", "").strip()
+            Silian_content = request.form.get("content", "").strip()
+            Silian_order_value = request.form.get("order", "").strip()
 
-            if not content:
+            if not Silian_content:
                 flash("提示内容不能为空喵～", "error")
-                return redirect(url_for("admin.manage_challenge_hints", challenge_id=challenge.id))
+                return redirect(url_for("admin.manage_challenge_hints", challenge_id=Silian_challenge.id))
 
             try:
-                order = int(order_value) if order_value else None
+                Silian_order = int(Silian_order_value) if Silian_order_value else None
             except ValueError:
-                order = None
+                Silian_order = None
 
-            if order is None:
-                max_order = (
+            if Silian_order is None:
+                Silian_max_order = (
                     db.session.query(func.coalesce(func.max(ChallengeHint.order), 0))
-                    .filter(ChallengeHint.challenge_id == challenge.id)
+                    .filter(ChallengeHint.challenge_id == Silian_challenge.id)
                     .scalar()
                 )
-                order = max_order + 1
+                Silian_order = Silian_max_order + 1
 
-            hint = ChallengeHint(
-                challenge_id=challenge.id,
-                title=title or None,
-                content=content,
-                order=order,
+            Silian_hint = ChallengeHint(
+                challenge_id=Silian_challenge.id,
+                title=Silian_title or None,
+                content=Silian_content,
+                order=Silian_order,
             )
-            db.session.add(hint)
+            db.session.add(Silian_hint)
             db.session.commit()
             flash("新的提示已添加喵～", "success")
-            return redirect(url_for("admin.manage_challenge_hints", challenge_id=challenge.id))
+            return redirect(url_for("admin.manage_challenge_hints", challenge_id=Silian_challenge.id))
 
-        hints = (
-            ChallengeHint.query.filter_by(challenge_id=challenge.id)
+        Silian_hints = (
+            ChallengeHint.query.filter_by(challenge_id=Silian_challenge.id)
             .order_by(ChallengeHint.order.asc(), ChallengeHint.id.asc())
             .all()
         )
@@ -619,8 +621,8 @@ def register_admin_routes(app) -> None:
         return render_template(
             "admin/hints.html",
             event_name=current_app.config["EVENT_NAME"],
-            challenge=challenge,
-            hints=hints,
+            challenge=Silian_challenge,
+            hints=Silian_hints,
         )
 
     @app.route(
@@ -630,86 +632,87 @@ def register_admin_routes(app) -> None:
     )
     @admin_required
     def manage_challenge_flags(challenge_id: int):
-        challenge = db.session.get(Challenge, challenge_id)
+        Silian_challenge_id = challenge_id
+        challenge = db.session.get(Challenge, Silian_challenge_id)
         if challenge is None:
             abort(404)
 
         if request.method == "POST":
-            action = request.form.get("action", "create").strip()
+            Silian_action = request.form.get("action", "create").strip()
             try:
-                if action == "create":
-                    slug = normalize_flag_slug(
+                if Silian_action == "create":
+                    Silian_slug = normalize_flag_slug(
                         request.form.get("slug"),
                         f"stage-{len(challenge.flags) + 1}",
                     )
-                    label = request.form.get("label", "").strip() or "新的阶段"
-                    flag_secret = request.form.get("flag", "").strip()
-                    points = parse_int_field(request.form.get("points"), 0)
-                    display_order = parse_int_field(
+                    Silian_label = request.form.get("label", "").strip() or "新的阶段"
+                    Silian_flag_secret = request.form.get("flag", "").strip()
+                    Silian_points = parse_int_field(request.form.get("points"), 0)
+                    Silian_display_order = parse_int_field(
                         request.form.get("display_order"),
                         len(challenge.flags) + 1,
                     )
 
-                    if not flag_secret:
+                    if not Silian_flag_secret:
                         flash("请填写 flag 内容喵～", "error")
-                    elif ChallengeFlag.query.filter_by(challenge_id=challenge.id, slug=slug).first():
+                    elif ChallengeFlag.query.filter_by(challenge_id=challenge.id, slug=Silian_slug).first():
                         flash("阶段标识已存在喵～", "error")
                     else:
-                        stage = ChallengeFlag(
+                        Silian_stage = ChallengeFlag(
                             challenge_id=challenge.id,
-                            slug=slug,
-                            label=label,
-                            points=points if points > 0 else 0,
-                            display_order=display_order,
+                            slug=Silian_slug,
+                            label=Silian_label,
+                            points=Silian_points if Silian_points > 0 else 0,
+                            display_order=Silian_display_order,
                         )
-                        stage.set_flag(flag_secret)
-                        db.session.add(stage)
+                        Silian_stage.set_flag(Silian_flag_secret)
+                        db.session.add(Silian_stage)
                         db.session.flush()
                         refresh_challenge_points(challenge)
                         db.session.commit()
                         invalidate_public_cache()
                         flash("新的 flag 阶段已创建喵～", "success")
 
-                elif action == "update":
-                    flag_id = parse_int_field(request.form.get("flag_id"), 0)
-                    stage = ChallengeFlag.query.filter_by(id=flag_id, challenge_id=challenge.id).first()
-                    if stage is None:
+                elif Silian_action == "update":
+                    Silian_flag_id = parse_int_field(request.form.get("flag_id"), 0)
+                    Silian_stage = ChallengeFlag.query.filter_by(id=Silian_flag_id, challenge_id=challenge.id).first()
+                    if Silian_stage is None:
                         flash("未找到指定 flag 阶段喵～", "error")
                     else:
-                        slug = normalize_flag_slug(request.form.get("slug"), stage.slug)
-                        if slug != stage.slug and ChallengeFlag.query.filter_by(
+                        Silian_slug = normalize_flag_slug(request.form.get("slug"), Silian_stage.slug)
+                        if Silian_slug != Silian_stage.slug and ChallengeFlag.query.filter_by(
                             challenge_id=challenge.id,
-                            slug=slug,
+                            slug=Silian_slug,
                         ).first():
                             flash("阶段标识已存在喵～", "error")
                         else:
-                            stage.slug = slug
-                            stage.label = request.form.get("label", "").strip() or stage.label
-                            stage.points = parse_int_field(
+                            Silian_stage.slug = Silian_slug
+                            Silian_stage.label = request.form.get("label", "").strip() or Silian_stage.label
+                            Silian_stage.points = parse_int_field(
                                 request.form.get("points"),
-                                stage.points,
+                                Silian_stage.points,
                             )
-                            stage.display_order = parse_int_field(
+                            Silian_stage.display_order = parse_int_field(
                                 request.form.get("display_order"),
-                                stage.display_order,
+                                Silian_stage.display_order,
                             )
-                            new_secret = request.form.get("flag", "").strip()
-                            if new_secret:
-                                stage.set_flag(new_secret)
+                            Silian_new_secret = request.form.get("flag", "").strip()
+                            if Silian_new_secret:
+                                Silian_stage.set_flag(Silian_new_secret)
                             refresh_challenge_points(challenge)
                             db.session.commit()
                             invalidate_public_cache()
                             flash("Flag 阶段已更新喵～", "success")
 
-                elif action == "delete":
-                    flag_id = parse_int_field(request.form.get("flag_id"), 0)
-                    stage = ChallengeFlag.query.filter_by(id=flag_id, challenge_id=challenge.id).first()
-                    if stage is None:
+                elif Silian_action == "delete":
+                    Silian_flag_id = parse_int_field(request.form.get("flag_id"), 0)
+                    Silian_stage = ChallengeFlag.query.filter_by(id=Silian_flag_id, challenge_id=challenge.id).first()
+                    if Silian_stage is None:
                         flash("未找到指定 flag 阶段喵～", "error")
                     elif len(challenge.flags) <= 1:
                         flash("至少保留一个 flag 阶段喵～", "error")
                     else:
-                        db.session.delete(stage)
+                        db.session.delete(Silian_stage)
                         db.session.flush()
                         refresh_challenge_points(challenge)
                         db.session.commit()
@@ -721,12 +724,12 @@ def register_admin_routes(app) -> None:
 
             except Exception as exc:  # pragma: no cover - admin safeguard
                 db.session.rollback()
-                logger.exception("Failed to manage challenge flags for challenge %s: %s", challenge_id, exc)
+                Silian_logger.exception("Failed to manage challenge flags for challenge %s: %s", Silian_challenge_id, exc)
                 flash("操作失败，请稍后重试喵～", "error")
 
             return redirect(url_for("admin.manage_challenge_flags", challenge_id=challenge.id))
 
-        stages = (
+        Silian_stages = (
             ChallengeFlag.query.filter_by(challenge_id=challenge.id)
             .order_by(ChallengeFlag.display_order.asc(), ChallengeFlag.id.asc())
             .all()
@@ -736,7 +739,7 @@ def register_admin_routes(app) -> None:
             "admin/flags.html",
             event_name=current_app.config["EVENT_NAME"],
             challenge=challenge,
-            stages=stages,
+            stages=Silian_stages,
         )
 
     @app.route(
@@ -746,18 +749,20 @@ def register_admin_routes(app) -> None:
     )
     @admin_required
     def delete_challenge_hint(challenge_id: int, hint_id: int):
-        challenge = db.session.get(Challenge, challenge_id)
-        if challenge is None:
+        Silian_challenge_id = challenge_id
+        Silian_hint_id = hint_id
+        Silian_challenge = db.session.get(Challenge, Silian_challenge_id)
+        if Silian_challenge is None:
             abort(404)
 
-        hint = ChallengeHint.query.filter_by(id=hint_id, challenge_id=challenge.id).first()
-        if hint is None:
+        Silian_hint = ChallengeHint.query.filter_by(id=Silian_hint_id, challenge_id=Silian_challenge.id).first()
+        if Silian_hint is None:
             abort(404)
 
-        db.session.delete(hint)
+        db.session.delete(Silian_hint)
         db.session.commit()
         flash("提示已删除喵～", "success")
-        return redirect(url_for("admin.manage_challenge_hints", challenge_id=challenge.id))
+        return redirect(url_for("admin.manage_challenge_hints", challenge_id=Silian_challenge.id))
 
     @app.route(
         "/admin/challenges/<int:challenge_id>/delete",
@@ -766,11 +771,12 @@ def register_admin_routes(app) -> None:
     )
     @admin_required
     def delete_challenge(challenge_id: int):
-        challenge = db.session.get(Challenge, challenge_id)
-        if challenge is None:
+        Silian_challenge_id = challenge_id
+        Silian_challenge = db.session.get(Challenge, Silian_challenge_id)
+        if Silian_challenge is None:
             abort(404)
 
-        db.session.delete(challenge)
+        db.session.delete(Silian_challenge)
         db.session.commit()
         invalidate_public_cache()
         flash("题目已删除喵～", "success")
@@ -779,7 +785,7 @@ def register_admin_routes(app) -> None:
     @app.route("/admin/users", methods=["GET"], endpoint="admin.admin_users")
     @admin_required
     def admin_users():
-        awarded_expr = func.coalesce(
+        Silian_awarded_expr = func.coalesce(
             func.sum(
                 case(
                     (Submission.is_correct.is_(True), func.coalesce(Submission.awarded_points, 0)),
@@ -788,8 +794,8 @@ def register_admin_routes(app) -> None:
             ),
             0,
         )
-        score_expr = awarded_expr + func.coalesce(User.bonus_points, 0)
-        solves_expr = func.coalesce(
+        Silian_score_expr = Silian_awarded_expr + func.coalesce(User.bonus_points, 0)
+        Silian_solves_expr = func.coalesce(
             func.count(
                 func.distinct(
                     case((Submission.is_correct.is_(True), Submission.challenge_id))
@@ -797,17 +803,17 @@ def register_admin_routes(app) -> None:
             ),
             0,
         )
-        last_submit_expr = func.max(
+        Silian_last_submit_expr = func.max(
             case((Submission.is_correct.is_(True), Submission.created_at))
         )
 
-        user_rows = (
+        Silian_user_rows = (
             db.session.query(
                 User,
-                awarded_expr.label("awarded_points"),
-                score_expr.label("total_points"),
-                solves_expr.label("solve_count"),
-                last_submit_expr.label("last_submit"),
+                Silian_awarded_expr.label("awarded_points"),
+                Silian_score_expr.label("total_points"),
+                Silian_solves_expr.label("solve_count"),
+                Silian_last_submit_expr.label("last_submit"),
             )
             .outerjoin(Submission, Submission.user_id == User.id)
             .group_by(User.id)
@@ -815,147 +821,149 @@ def register_admin_routes(app) -> None:
             .all()
         )
 
-        users_payload = []
-        active_count = 0
-        for user, awarded_points, total_points, solve_count, last_submit in user_rows:
-            base_points = int(awarded_points or 0)
-            total_score = int(total_points or 0)
-            if total_score > 0:
-                active_count += 1
-            users_payload.append(
+        Silian_users_payload = []
+        Silian_active_count = 0
+        for Silian_user, Silian_awarded_points, Silian_total_points, Silian_solve_count, Silian_last_submit in Silian_user_rows:
+            Silian_base_points = int(Silian_awarded_points or 0)
+            Silian_total_score = int(Silian_total_points or 0)
+            if Silian_total_score > 0:
+                Silian_active_count += 1
+            Silian_users_payload.append(
                 {
-                    "id": user.id,
-                    "username": user.username,
-                    "email": user.email,
-                    "is_admin": user.is_admin,
-                    "bonus_points": int(user.bonus_points or 0),
-                    "awarded_points": base_points,
-                    "total_points": total_score,
-                    "solve_count": int(solve_count or 0),
-                    "last_submit": last_submit,
+                    "id": Silian_user.id,
+                    "username": Silian_user.username,
+                    "email": Silian_user.email,
+                    "is_admin": Silian_user.is_admin,
+                    "bonus_points": int(Silian_user.bonus_points or 0),
+                    "awarded_points": Silian_base_points,
+                    "total_points": Silian_total_score,
+                    "solve_count": int(Silian_solve_count or 0),
+                    "last_submit": Silian_last_submit,
                 }
             )
 
-        summary = {
-            "total_users": len(users_payload),
-            "admin_count": sum(1 for payload in users_payload if payload["is_admin"]),
-            "bonus_count": sum(1 for payload in users_payload if payload["bonus_points"] > 0),
-            "active_count": active_count,
+        Silian_summary = {
+            "total_users": len(Silian_users_payload),
+            "admin_count": sum(1 for Silian_payload in Silian_users_payload if Silian_payload["is_admin"]),
+            "bonus_count": sum(1 for Silian_payload in Silian_users_payload if Silian_payload["bonus_points"] > 0),
+            "active_count": Silian_active_count,
         }
 
         return render_template(
             "admin/users.html",
             event_name=current_app.config["EVENT_NAME"],
-            users=users_payload,
-            summary=summary,
+            users=Silian_users_payload,
+            summary=Silian_summary,
         )
 
     @app.route("/admin/users/<int:user_id>/edit", methods=["GET", "POST"], endpoint="admin.edit_user")
     @admin_required
     def edit_user(user_id: int):
-        user = db.session.get(User, user_id)
-        if user is None:
+        Silian_user_id = user_id
+        Silian_user = db.session.get(User, Silian_user_id)
+        if Silian_user is None:
             abort(404)
 
         if request.method == "POST":
-            username = request.form.get("username", "").strip()
-            email = request.form.get("email", "").strip()
-            bonus_points = parse_int_field(request.form.get("bonus_points"), user.bonus_points)
-            if bonus_points < 0:
-                bonus_points = 0
-            is_admin_flag = parse_checkbox(request.form.get("is_admin"))
-            email_verified_flag = parse_checkbox(request.form.get("email_verified"))
+            Silian_username = request.form.get("username", "").strip()
+            Silian_email = request.form.get("email", "").strip()
+            Silian_bonus_points = parse_int_field(request.form.get("bonus_points"), Silian_user.bonus_points)
+            if Silian_bonus_points < 0:
+                Silian_bonus_points = 0
+            Silian_is_admin_flag = parse_checkbox(request.form.get("is_admin"))
+            Silian_email_verified_flag = parse_checkbox(request.form.get("email_verified"))
 
-            if not username or not email:
+            if not Silian_username or not Silian_email:
                 flash("请填写完整的用户信息喵～", "error")
-                return redirect(url_for("admin.edit_user", user_id=user.id))
+                return redirect(url_for("admin.edit_user", user_id=Silian_user.id))
 
-            username_conflict = User.query.filter(User.username == username, User.id != user.id).first()
-            if username_conflict is not None:
+            Silian_username_conflict = User.query.filter(User.username == Silian_username, User.id != Silian_user.id).first()
+            if Silian_username_conflict is not None:
                 flash("用户名已被使用喵～", "error")
-                return redirect(url_for("admin.edit_user", user_id=user.id))
+                return redirect(url_for("admin.edit_user", user_id=Silian_user.id))
 
-            email_conflict = User.query.filter(User.email == email, User.id != user.id).first()
-            if email_conflict is not None:
+            Silian_email_conflict = User.query.filter(User.email == Silian_email, User.id != Silian_user.id).first()
+            if Silian_email_conflict is not None:
                 flash("邮箱已被使用喵～", "error")
-                return redirect(url_for("admin.edit_user", user_id=user.id))
+                return redirect(url_for("admin.edit_user", user_id=Silian_user.id))
 
-            if user.is_admin and not is_admin_flag:
-                remaining_admins = User.query.filter(User.is_admin.is_(True), User.id != user.id).count()
-                if remaining_admins == 0:
+            if Silian_user.is_admin and not Silian_is_admin_flag:
+                Silian_remaining_admins = User.query.filter(User.is_admin.is_(True), User.id != Silian_user.id).count()
+                if Silian_remaining_admins == 0:
                     flash("至少保留一位管理员喵～", "error")
-                    return redirect(url_for("admin.edit_user", user_id=user.id))
+                    return redirect(url_for("admin.edit_user", user_id=Silian_user.id))
 
-            new_password = request.form.get("new_password", "")
-            confirm_password = request.form.get("confirm_password", "")
-            if new_password or confirm_password:
-                if new_password != confirm_password:
+            Silian_new_password = request.form.get("new_password", "")
+            Silian_confirm_password = request.form.get("confirm_password", "")
+            if Silian_new_password or Silian_confirm_password:
+                if Silian_new_password != Silian_confirm_password:
                     flash("两次输入的密码不一致喵～", "error")
-                    return redirect(url_for("admin.edit_user", user_id=user.id))
-                if len(new_password) < 8:
+                    return redirect(url_for("admin.edit_user", user_id=Silian_user.id))
+                if len(Silian_new_password) < 8:
                     flash("新密码至少需要 8 位喵～", "error")
-                    return redirect(url_for("admin.edit_user", user_id=user.id))
+                    return redirect(url_for("admin.edit_user", user_id=Silian_user.id))
 
-            user.username = username
-            user.email = email
-            user.is_admin = is_admin_flag
-            user.email_verified = email_verified_flag
-            user.bonus_points = bonus_points
-            if new_password:
-                user.set_password(new_password)
+            Silian_user.username = Silian_username
+            Silian_user.email = Silian_email
+            Silian_user.is_admin = Silian_is_admin_flag
+            Silian_user.email_verified = Silian_email_verified_flag
+            Silian_user.bonus_points = Silian_bonus_points
+            if Silian_new_password:
+                Silian_user.set_password(Silian_new_password)
 
             db.session.commit()
             invalidate_public_cache()
             flash("用户资料已更新喵～", "success")
-            return redirect(url_for("admin.edit_user", user_id=user.id))
+            return redirect(url_for("admin.edit_user", user_id=Silian_user.id))
 
-        stats_row = (
+        Silian_stats_row = (
             db.session.query(
                 func.coalesce(func.sum(func.coalesce(Submission.awarded_points, 0)), 0),
                 func.count(func.distinct(Submission.challenge_id)),
                 func.max(Submission.created_at),
             )
-            .filter(Submission.user_id == user.id, Submission.is_correct.is_(True))
+            .filter(Submission.user_id == Silian_user.id, Submission.is_correct.is_(True))
             .one()
         )
 
-        awarded_points = int(stats_row[0] or 0)
-        solve_count = int(stats_row[1] or 0)
-        last_submit = stats_row[2]
+        Silian_awarded_points = int(Silian_stats_row[0] or 0)
+        Silian_solve_count = int(Silian_stats_row[1] or 0)
+        Silian_last_submit = Silian_stats_row[2]
 
-        stats = {
-            "awarded_points": awarded_points,
-            "bonus_points": int(user.bonus_points or 0),
-            "total_points": awarded_points + int(user.bonus_points or 0),
-            "solve_count": solve_count,
-            "last_submit": last_submit,
+        Silian_stats = {
+            "awarded_points": Silian_awarded_points,
+            "bonus_points": int(Silian_user.bonus_points or 0),
+            "total_points": Silian_awarded_points + int(Silian_user.bonus_points or 0),
+            "solve_count": Silian_solve_count,
+            "last_submit": Silian_last_submit,
         }
 
         return render_template(
             "admin/edit_user.html",
             event_name=current_app.config["EVENT_NAME"],
-            user=user,
-            stats=stats,
+            user=Silian_user,
+            stats=Silian_stats,
         )
 
     @app.route("/admin/users/<int:user_id>/delete", methods=["POST"], endpoint="admin.delete_user")
     @admin_required
     def delete_user(user_id: int):
-        user = db.session.get(User, user_id)
-        if user is None:
+        Silian_user_id = user_id
+        Silian_user = db.session.get(User, Silian_user_id)
+        if Silian_user is None:
             abort(404)
 
-        if user.id == current_user.id:
+        if Silian_user.id == current_user.id:
             flash("不能删除当前登录账号喵～", "error")
             return redirect(url_for("admin.admin_users"))
 
-        if user.is_admin:
-            remaining_admins = User.query.filter(User.is_admin.is_(True), User.id != user.id).count()
-            if remaining_admins == 0:
+        if Silian_user.is_admin:
+            Silian_remaining_admins = User.query.filter(User.is_admin.is_(True), User.id != Silian_user.id).count()
+            if Silian_remaining_admins == 0:
                 flash("至少保留一位管理员喵～", "error")
                 return redirect(url_for("admin.admin_users"))
 
-        db.session.delete(user)
+        db.session.delete(Silian_user)
         db.session.commit()
         invalidate_public_cache()
         flash("用户已删除喵～", "success")

@@ -1,45 +1,44 @@
-﻿---
+---
 import Layout from '../../layouts/Layout.astro';
 import BlogNav from '../../components/BlogNav.astro';
 import PostCard from '../../components/PostCard.astro';
 import { getCollection } from 'astro:content';
 
-const allPosts = await getCollection('blog');
-const tags = [...new Set(allPosts.map((post) => post.data.tags).flat().filter(Boolean))].sort();
+const Silian_allPosts = await getCollection('blog');
+const Silian_tags = [...new Set(Silian_allPosts.map((Silian_post) => Silian_post.data.tags).flat().filter(Boolean))].sort();
 
 // Pre-calculate tag counts for display
-const tagCounts = tags.reduce((acc, tag) => {
-    if (!tag) return acc;
-    acc[tag] = allPosts.filter(p => p.data.tags?.includes(tag)).length;
-    return acc;
+const Silian_tagCounts = Silian_tags.reduce((Silian_acc, Silian_tag) => {
+    if (!Silian_tag) return Silian_acc;
+    Silian_acc[Silian_tag] = Silian_allPosts.filter(Silian_p => Silian_p.data.tags?.includes(Silian_tag)).length;
+    return Silian_acc;
 }, {} as Record<string, number>);
 
-const title = "标签云 Explorer";
+const Silian_title = "标签云 Explorer";
 ---
-
-<Layout title={title}>
+<Layout title={Silian_title}>
     <main>
         <BlogNav />
-        
+
         <div class="explorer-container">
             <h1 class="page-title">标签筛选</h1>
-            
+
             <!-- Controls Section -->
             <div class="tag-controls">
                 <div class="tag-filter-header">
                     <span>选择标签 (多选)</span>
                     <button id="clear-tags" class="clear-btn" style="display: none;">清除筛选</button>
                 </div>
-                
+
                 <div class="tag-cloud-selector">
-                    {tags.map(tag => (
-                        <button 
-                            class="tag-toggle-btn" 
-                            data-tag={tag}
+                    {Silian_tags.map(Silian_tag => (
+                        <button
+                            class="tag-toggle-btn"
+                            data-tag={Silian_tag}
                             aria-pressed="false"
                         >
-                            <span class="tag-name">#{tag}</span>
-                            <span class="tag-count">{tagCounts[tag]}</span>
+                            <span class="tag-name">#{Silian_tag}</span>
+                            <span class="tag-count">{Silian_tagCounts[Silian_tag]}</span>
                         </button>
                     ))}
                 </div>
@@ -51,17 +50,17 @@ const title = "标签云 Explorer";
             </div>
 
             <div class="post-grid" id="posts-grid">
-                {allPosts.map(post => (
-                    <div 
-                        class="post-item-wrapper" 
-                        data-tags={JSON.stringify(post.data.tags || [])}
+                {Silian_allPosts.map(Silian_post => (
+                    <div
+                        class="post-item-wrapper"
+                        data-tags={JSON.stringify(Silian_post.data.tags || [])}
                         style="display: block;"
                     >
-                        <PostCard post={post} highlightTags={[]} />
+                        <PostCard post={Silian_post} highlightTags={[]} />
                     </div>
                 ))}
             </div>
-            
+
             <div id="no-results" style="display: none; text-align: center; padding: 2rem;">
                 <p>没有找到同时包含这些标签的文章。</p>
             </div>
@@ -72,213 +71,213 @@ const title = "标签云 Explorer";
 <script>
     // Client-side filtering logic
     document.addEventListener('astro:page-load', () => {
-        const tagButtons = document.querySelectorAll('.tag-toggle-btn');
-        const postItems = document.querySelectorAll('.post-item-wrapper');
-        const clearBtn = document.getElementById('clear-tags');
-        const resultsCountHeader = document.getElementById('results-count');
-        const noResultsMsg = document.getElementById('no-results');
-        
-        let activeTags = new Set();
-        let isInitialLoad = true;
+        const Silian_tagButtons = document.querySelectorAll('.tag-toggle-btn');
+        const Silian_postItems = document.querySelectorAll('.post-item-wrapper');
+        const Silian_clearBtn = document.getElementById('clear-tags');
+        const Silian_resultsCountHeader = document.getElementById('results-count');
+        const Silian_noResultsMsg = document.getElementById('no-results');
+
+        let Silian_activeTags = new Set();
+        let Silian_isInitialLoad = true;
 
         // Init from URL if present
-        const params = new URLSearchParams(window.location.search);
+        const Silian_params = new URLSearchParams(window.location.search);
         // Compatibility: Check 'tags' (plural) first, then 'tag' (singular) for legacy links
-        const urlTags = params.get('tags');
-        const legacyTag = params.get('tag'); // For single tag links e.g. /tags/xxx
-        
-        /* 
+        const Silian_urlTags = Silian_params.get('tags');
+        const Silian_legacyTag = Silian_params.get('tag'); // For single tag links e.g. /tags/xxx
+
+        /*
            Crucial Logic Adjustment:
            We need to handle the case where user navigates via /tags/[tag].
            Astro usually routes this to [tag].astro, BUT we want to consolidate UI.
            If the user is ON this page (index.astro), and we push a state, it works.
            If the user clicks <a href="/tags/xxx"> from an article, they expect to land HERE with xxx selected.
-           
+
            Astro Dynamic Routes:
            If `src/pages/tags/[tag].astro` exists, it takes precedence for `/tags/xxx`.
            The user asked to "waste" the original interface and switch to this cloud interface.
            So we should probably DELETE `src/pages/tags/[tag].astro` so that specific tag URLs
            are handled by this index page (via query params) OR we redirect?
-           
+
            Wait, Astro static builds create folders /tags/xxx/index.html.
            If we delete [tag].astro, then /tags/xxx won't exist naturally unless we generate dynamic routes here?
-           
+
            easier approach:
            1. Modifying the links in BlogPost to point to `/tags?tags=xxx` instead of `/tags/xxx`.
            2. Modify THIS file to read that param.
-           
+
            The code below already reads `tags` param. Good.
         */
 
-        if (urlTags) {
-            activeTags.clear(); // Clear default state
-            urlTags.split(',').forEach(t => activeTags.add(t));
-        } else if (legacyTag) {
-            activeTags.add(legacyTag);
+        if (Silian_urlTags) {
+            Silian_activeTags.clear(); // Clear default state
+            Silian_urlTags.split(',').forEach(Silian_t => Silian_activeTags.add(Silian_t));
+        } else if (Silian_legacyTag) {
+            Silian_activeTags.add(Silian_legacyTag);
             // Auto-update URL to modern format
-            const url = new URL(window.location.href);
-            url.searchParams.delete('tag');
-            url.searchParams.set('tags', legacyTag);
-            window.history.replaceState({}, '', url);
+            const Silian_url = new URL(window.location.href);
+            Silian_url.searchParams.delete('tag');
+            Silian_url.searchParams.set('tags', Silian_legacyTag);
+            window.history.replaceState({}, '', Silian_url);
         }
-        
+
         // Render initial state
         updateUI();
 
         // Register Click Handlers
-        tagButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const tag = btn.getAttribute('data-tag');
-                if (activeTags.has(tag)) {
-                    activeTags.delete(tag);
+        Silian_tagButtons.forEach(Silian_btn => {
+            Silian_btn.addEventListener('click', () => {
+                const Silian_tag = Silian_btn.getAttribute('data-tag');
+                if (Silian_activeTags.has(Silian_tag)) {
+                    Silian_activeTags.delete(Silian_tag);
                 } else {
-                    activeTags.add(tag);
+                    Silian_activeTags.add(Silian_tag);
                 }
                 updateUI();
                 updateURL();
             });
         });
-        
-        clearBtn?.addEventListener('click', () => {
-            activeTags.clear();
+
+        Silian_clearBtn?.addEventListener('click', () => {
+            Silian_activeTags.clear();
             updateUI();
             updateURL();
         });
 
         function updateURL() {
-            const url = new URL(window.location.href);
-            if (activeTags.size > 0) {
-                url.searchParams.set('tags', Array.from(activeTags).join(','));
+            const Silian_url = new URL(window.location.href);
+            if (Silian_activeTags.size > 0) {
+                Silian_url.searchParams.set('tags', Array.from(Silian_activeTags).join(','));
             } else {
-                url.searchParams.delete('tags');
+                Silian_url.searchParams.delete('tags');
             }
-            window.history.replaceState({}, '', url);
+            window.history.replaceState({}, '', Silian_url);
         }
 
         function updateUI() {
             // Update Buttons
 
-            tagButtons.forEach(btn => {
-                const tag = btn.getAttribute('data-tag');
-                if (tag && activeTags.has(tag)) {
-                    btn.classList.add('active');
-                    btn.setAttribute('aria-pressed', 'true');
+            Silian_tagButtons.forEach(Silian_btn => {
+                const Silian_tag = Silian_btn.getAttribute('data-tag');
+                if (Silian_tag && Silian_activeTags.has(Silian_tag)) {
+                    Silian_btn.classList.add('active');
+                    Silian_btn.setAttribute('aria-pressed', 'true');
                 } else {
-                    btn.classList.remove('active');
-                    btn.setAttribute('aria-pressed', 'false');
+                    Silian_btn.classList.remove('active');
+                    Silian_btn.setAttribute('aria-pressed', 'false');
                 }
             });
 
             // Update Clear Button
-            if (clearBtn) {
-                clearBtn.style.display = activeTags.size > 0 ? 'inline-block' : 'none';
+            if (Silian_clearBtn) {
+                Silian_clearBtn.style.display = Silian_activeTags.size > 0 ? 'inline-block' : 'none';
             }
 
             // Filter Posts
-            let visibleCount = 0;
-            let visibleIndex = 0;
-            
-            postItems.forEach(item => {
-                const itemTags = JSON.parse(item.getAttribute('data-tags') || '[]');
-                
+            let Silian_visibleCount = 0;
+            let Silian_visibleIndex = 0;
+
+            Silian_postItems.forEach(Silian_item => {
+                const Silian_itemTags = JSON.parse(Silian_item.getAttribute('data-tags') || '[]');
+
                 // AND Logic: Show ONLY if post contains ALL active tags
-                let matches = true; // Default match if no tags selected
-                
-                if (activeTags.size > 0) {
+                let Silian_matches = true; // Default match if no tags selected
+
+                if (Silian_activeTags.size > 0) {
                      // Check if every active tag is present in itemTags
-                     matches = Array.from(activeTags).every(t => itemTags.includes(t));
+                     Silian_matches = Array.from(Silian_activeTags).every(Silian_t => Silian_itemTags.includes(Silian_t));
                 }
 
                 // Logic change: Previously OR: itemTags.some(t => activeTags.has(t))
 
-                const el = item;
-                if (matches) {
-                    el.style.display = 'block';
-                    visibleCount++;
-                    
+                const Silian_el = Silian_item;
+                if (Silian_matches) {
+                    Silian_el.style.display = 'block';
+                    Silian_visibleCount++;
+
                     // Reset animation state
-                    el.style.opacity = '0';
-                    el.style.transform = 'translateY(20px)';
-                    el.style.transition = 'none';
+                    Silian_el.style.opacity = '0';
+                    Silian_el.style.transform = 'translateY(20px)';
+                    Silian_el.style.transition = 'none';
 
                     // Trigger reflow
-                    void el.offsetWidth;
+                    void Silian_el.offsetWidth;
 
                     // Apply animation
                     setTimeout(() => {
-                        el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-                        el.style.opacity = '1';
-                        el.style.transform = 'translateY(0)';
-                        
+                        Silian_el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                        Silian_el.style.opacity = '1';
+                        Silian_el.style.transform = 'translateY(0)';
+
                         // Cleanup after animation finishes to prevent "snapping" or layout issues
                         setTimeout(() => {
-                            el.style.transition = '';
-                            el.style.opacity = '';
-                            el.style.transform = '';
+                            Silian_el.style.transition = '';
+                            Silian_el.style.opacity = '';
+                            Silian_el.style.transform = '';
                         }, 400); // Wait for transition duration (0.4s)
-                        
-                    }, visibleIndex * 50); // 50ms interval
 
-                    visibleIndex++;
-                    
+                    }, Silian_visibleIndex * 50); // 50ms interval
+
+                    Silian_visibleIndex++;
+
                     // Highlight Logic within the scope of this card
-                    const miniTags = el.querySelectorAll('.mini-tag');
-                    miniTags.forEach(mt => {
-                        const tText = mt.textContent.replace('#','');
-                        if (activeTags.has(tText)) {
-                            mt.classList.add('highlight');
+                    const Silian_miniTags = Silian_el.querySelectorAll('.mini-tag');
+                    Silian_miniTags.forEach(Silian_mt => {
+                        const Silian_tText = Silian_mt.textContent.replace('#','');
+                        if (Silian_activeTags.has(Silian_tText)) {
+                            Silian_mt.classList.add('highlight');
                         } else {
-                            mt.classList.remove('highlight');
+                            Silian_mt.classList.remove('highlight');
                         }
                     });
-                    
+
                 } else {
-                    el.style.display = 'none';
+                    Silian_el.style.display = 'none';
                 }
             });
 
             // Update Header
-            if (resultsCountHeader) {
-                if (activeTags.size === 0) {
-                    resultsCountHeader.textContent = `全部文章 (${visibleCount})`;
+            if (Silian_resultsCountHeader) {
+                if (Silian_activeTags.size === 0) {
+                    Silian_resultsCountHeader.textContent = `全部文章 (${Silian_visibleCount})`;
                 } else {
-                    resultsCountHeader.textContent = `筛选结果 (${visibleCount})`;
+                    Silian_resultsCountHeader.textContent = `筛选结果 (${Silian_visibleCount})`;
                 }
             }
-            
-            if (noResultsMsg) {
-                noResultsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+
+            if (Silian_noResultsMsg) {
+                Silian_noResultsMsg.style.display = Silian_visibleCount === 0 ? 'block' : 'none';
             }
 
             // Update URL without reload
-            const newUrl = new URL(window.location.href);
-            if (activeTags.size > 0) {
-                newUrl.searchParams.set('tags', Array.from(activeTags).join(','));
+            const Silian_newUrl = new URL(window.location.href);
+            if (Silian_activeTags.size > 0) {
+                Silian_newUrl.searchParams.set('tags', Array.from(Silian_activeTags).join(','));
             } else {
-                newUrl.searchParams.delete('tags');
+                Silian_newUrl.searchParams.delete('tags');
             }
-            window.history.replaceState({}, '', newUrl);
-            isInitialLoad = false;
+            window.history.replaceState({}, '', Silian_newUrl);
+            Silian_isInitialLoad = false;
         }
 
         // Intercept clicks on post links to set context
-        const postGrid = document.querySelector('.post-grid');
-        if (postGrid) {
-            postGrid.addEventListener('click', (e) => {
-                const link = (e.target as Element).closest('a');
-                if (link) {
+        const Silian_postGrid = document.querySelector('.post-grid');
+        if (Silian_postGrid) {
+            Silian_postGrid.addEventListener('click', (Silian_e) => {
+                const Silian_link = (Silian_e.target as Element).closest('a');
+                if (Silian_link) {
                     // Get current tags from URL or state
-                    const currentTags = Array.from(activeTags).join(',');
-                    sessionStorage.setItem('blog_nav_context', JSON.stringify({ 
-                        type: 'tags', 
-                        data: currentTags 
+                    const Silian_currentTags = Array.from(Silian_activeTags).join(',');
+                    sessionStorage.setItem('blog_nav_context', JSON.stringify({
+                        type: 'tags',
+                        data: Silian_currentTags
                     }));
                 }
             });
         }
 
         // Event Listeners - Already registered above
-        
+
         // Initial run
         updateUI();
     });
@@ -296,7 +295,7 @@ width: 1200px;
         color: var(--heading-color);
         margin-bottom: 1rem;
     }
-    
+
     /* Controls */
     .tag-controls {
         background: var(--card-bg);
@@ -306,7 +305,7 @@ width: 1200px;
         margin-bottom: 2rem;
         box-shadow: var(--box-shadow);
     }
-    
+
     .tag-filter-header {
         display: flex;
         justify-content: space-between;
@@ -315,7 +314,7 @@ width: 1200px;
         color: var(--heading-color);
         font-weight: bold;
     }
-    
+
     .clear-btn {
         background: none;
         border: none;
@@ -324,20 +323,20 @@ width: 1200px;
         font-size: 0.9rem;
         text-decoration: underline;
     }
-    
+
     .tag-cloud-selector {
         display: flex;
         flex-wrap: wrap;
         gap: 0.8rem;
     }
-    
+
     .tag-toggle-btn {
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
         padding: 0.5rem 1rem;
         background-color: var(--gray-light);
-        border: 1px solid transparent; 
+        border: 1px solid transparent;
         border-radius: 50px;
         cursor: pointer;
         transition: all 0.2s ease;
@@ -345,19 +344,19 @@ width: 1200px;
         font-size: 0.9rem;
         font-family: inherit;
     }
-    
+
     .tag-toggle-btn:hover {
         transform: translateY(-1px);
         border-color: rgba(var(--accent), 0.5);
     }
-    
+
     .tag-toggle-btn.active {
         background-color: rgb(var(--accent));
         color: white;
         border-color: rgb(var(--accent));
         box-shadow: 0 4px 10px rgba(var(--accent), 0.3);
     }
-    
+
     .tag-count {
         background: rgba(0,0,0,0.1);
         padding: 1px 6px;
@@ -375,7 +374,7 @@ width: 1200px;
         color: rgb(var(--gray));
         margin-bottom: 1.5rem;
     }
-    
+
     .post-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -386,7 +385,7 @@ width: 1200px;
         height: 100%;
         display: block; /* Ensure it behaves as a block element */
     }
-    
+
     /* Dark Mode overrides */
     :global(html[data-theme='nord']) .tag-toggle-btn {
         background-color: var(--border-color);

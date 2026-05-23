@@ -1,41 +1,40 @@
-﻿---
+---
 import Layout from '../../layouts/Layout.astro';
 import BlogNav from '../../components/BlogNav.astro';
 import PostCard from '../../components/PostCard.astro'; // Use new component
 import { getCollection } from 'astro:content';
 
-const allPosts = await getCollection('blog');
-const categories = [...new Set(allPosts.map((post) => post.data.category).filter(Boolean))];
+const Silian_allPosts = await getCollection('blog');
+const Silian_categories = [...new Set(Silian_allPosts.map((Silian_post) => Silian_post.data.category).filter(Boolean))];
 
 // Count
-const categoryCounts = categories.reduce((acc, category) => {
-  if (!category) return acc;
-  acc[category] = allPosts.filter(p => p.data.category === category).length;
-  return acc;
+const Silian_categoryCounts = Silian_categories.reduce((Silian_acc, Silian_category) => {
+  if (!Silian_category) return Silian_acc;
+  Silian_acc[Silian_category] = Silian_allPosts.filter(Silian_p => Silian_p.data.category === Silian_category).length;
+  return Silian_acc;
 }, {} as Record<string, number>);
 
-const title = "文章分类";
+const Silian_title = "文章分类";
 ---
-
-<Layout title={title}>
+<Layout title={Silian_title}>
 <main>
         <BlogNav />
 <section class="category-index-container">
-            <h1 class="page-title">{title}</h1>
+            <h1 class="page-title">{Silian_title}</h1>
 <div class="category-grid">
 {
-categories.map((category) => (
-                        <a href={`/category/${category}/`} class="category-card">
+Silian_categories.map((Silian_category) => (
+                        <a href={`/category/${Silian_category}/`} class="category-card">
                             <div class="card-icon">📁</div>
-                            <h3 class="category-name">{category}</h3>
+                            <h3 class="category-name">{Silian_category}</h3>
                             <div class="category-footer">
-                                <span class="count-badge">{categoryCounts[category as string]} 篇</span>
+                                <span class="count-badge">{Silian_categoryCounts[Silian_category as string]} 篇</span>
                                 <span class="arrow">&rarr;</span>
                             </div>
                         </a>
 ))
 }
-                {categories.length === 0 && <p>暂无分类。</p>}
+                {Silian_categories.length === 0 && <p>暂无分类。</p>}
 </div>
 </section>
 </main>

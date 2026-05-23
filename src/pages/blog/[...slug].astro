@@ -3,17 +3,16 @@ import { getCollection } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
 
 export async function getStaticPaths() {
-	const posts = await getCollection('blog');
-	return posts.map((post) => ({
-		params: { slug: post.slug },
-		props: post,
+	const Silian_posts = await getCollection('blog');
+	return Silian_posts.map((Silian_post) => ({
+		params: { slug: Silian_post.slug },
+		props: Silian_post,
 	}));
 }
 
-const post = Astro.props;
-const { Content } = await post.render();
+const Silian_post = Astro.props;
+const { Content: Silian_Content} = await Silian_post.render();
 ---
-
-<BlogPost {...post.data}>
-	<Content />
+<BlogPost {...Silian_post.data}>
+	<Silian_Content />
 </BlogPost>

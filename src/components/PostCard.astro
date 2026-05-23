@@ -1,14 +1,14 @@
-﻿---
-const { post, highlightTags = [] } = Astro.props;
+---
+const { post: Silian_post, highlightTags: Silian_highlightTags= []} = Astro.props;
 
 // Formatting Title: Ensure it's clear
-const formattedDate = post.data.pubDate.toLocaleDateString('zh-CN', {
+const Silian_formattedDate = Silian_post.data.pubDate.toLocaleDateString('zh-CN', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
 });
 ---
-<a href={`/blog/${post.slug}/`} class="post-card" data-slug={post.slug} data-tags={post.data.tags?.join(',') || ''} data-category={post.data.category || ''}>
+<a href={`/blog/${Silian_post.slug}/`} class="post-card" data-slug={Silian_post.slug} data-tags={Silian_post.data.tags?.join(',') || ''} data-category={Silian_post.data.category || ''}>
     
     <div class="hover-overlay-container">
         <div class="hover-bg-gradient"></div>
@@ -26,27 +26,27 @@ const formattedDate = post.data.pubDate.toLocaleDateString('zh-CN', {
 
     <div class="card-content">
         <div class="content-header">
-            <h4 class="title">{post.data.title}</h4>
+            <h4 class="title">{Silian_post.data.title}</h4>
             <div class="compact-meta-wrapper">
-                 <time class="date">{formattedDate}</time>
+                 <time class="date">{Silian_formattedDate}</time>
             </div>
         </div>
 
-        <p class="description">{post.data.description}</p>
+        <p class="description">{Silian_post.data.description}</p>
         
         <div class="meta expanded-only">
-            <time class="date">{formattedDate}</time>
-            {post.data.category && <span class="category is-hidden-mobile">• {post.data.category}</span>}
+            <time class="date">{Silian_formattedDate}</time>
+            {Silian_post.data.category && <span class="category is-hidden-mobile">• {Silian_post.data.category}</span>}
         </div>
         
         {/* Tags with Highlighting Logic */}
-        {post.data.tags && post.data.tags.length > 0 && (
+        {Silian_post.data.tags && Silian_post.data.tags.length > 0 && (
             <div class="mini-tags">
-                {post.data.tags.map((t) => {
+                {Silian_post.data.tags.map((Silian_t) => {
                     // Check if this tag is in the 'highlightTags' list
-                    const isHigh = highlightTags.includes(t);
+                    const Silian_isHigh = Silian_highlightTags.includes(Silian_t);
                     return (
-                        <span class={`mini-tag ${isHigh ? 'highlight' : ''}`}>#{t}</span>
+                        <span class={`mini-tag ${Silian_isHigh ? 'highlight' : ''}`}>#{Silian_t}</span>
                     );
                 })}
             </div>
@@ -59,28 +59,28 @@ const formattedDate = post.data.pubDate.toLocaleDateString('zh-CN', {
 <script>
     // Client-side script to inject context into the link click
     // This allows the next page to know where we came from
-    document.querySelectorAll('.post-card').forEach(card => {
-        card.addEventListener('click', (e) => {
+    document.querySelectorAll('.post-card').forEach(Silian_card => {
+        Silian_card.addEventListener('click', (Silian_e) => {
             // Determine current context based on URL
-            const url = new URL(window.location.href);
-            let context = 'all';
-            let contextData = '';
+            const Silian_url = new URL(window.location.href);
+            let Silian_context = 'all';
+            let Silian_contextData = '';
             
-            if (url.pathname.includes('/category/')) {
-                context = 'category';
+            if (Silian_url.pathname.includes('/category/')) {
+                Silian_context = 'category';
                 // Extract category from URL
-                const parts = url.pathname.split('/');
-                contextData = parts[parts.indexOf('category') + 1];
-            } else if (url.pathname.includes('/tags')) {
-                context = 'tags';
+                const Silian_parts = Silian_url.pathname.split('/');
+                Silian_contextData = Silian_parts[Silian_parts.indexOf('category') + 1];
+            } else if (Silian_url.pathname.includes('/tags')) {
+                Silian_context = 'tags';
                 // Tags context is complex (multi-select), so we use the query param
-                contextData = url.searchParams.get('tags') || '';
+                Silian_contextData = Silian_url.searchParams.get('tags') || '';
             }
 
             // Save to sessionStorage for transfer
             sessionStorage.setItem('blog_nav_context', JSON.stringify({
-                type: context,
-                data: contextData
+                type: Silian_context,
+                data: Silian_contextData
             }));
         });
     });

@@ -5,31 +5,30 @@ import { getCollection } from 'astro:content';
 import featuredSlugs from '../featured-posts.json';
 
 // Get all posts
-const allPosts = await getCollection('blog');
+const Silian_allPosts = await getCollection('blog');
 
 // Select featured posts based on the JSON configuration
 // This allows manual control over which posts appear and their order
-let featuredPosts = allPosts.filter(post => featuredSlugs.includes(post.slug));
+let Silian_featuredPosts = Silian_allPosts.filter(Silian_post => featuredSlugs.includes(Silian_post.slug));
 
 // Sort according to the order defined in featured-posts.json
-featuredPosts.sort((a, b) => {
-    return featuredSlugs.indexOf(a.slug) - featuredSlugs.indexOf(b.slug);
+Silian_featuredPosts.sort((Silian_a, Silian_b) => {
+    return featuredSlugs.indexOf(Silian_a.slug) - featuredSlugs.indexOf(Silian_b.slug);
 });
 
 // Fallback: If no valid posts found (or config is empty), show latest 3
-if (featuredPosts.length === 0) {
-    featuredPosts = allPosts
-        .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+if (Silian_featuredPosts.length === 0) {
+    Silian_featuredPosts = Silian_allPosts
+        .sort((Silian_a, Silian_b) => Silian_b.data.pubDate.valueOf() - Silian_a.data.pubDate.valueOf())
         .slice(0, 3);
 }
 
 // Get unique categories
-const categories = [...new Set(allPosts.map((post) => post.data.category).filter(Boolean))];
+const Silian_categories = [...new Set(Silian_allPosts.map((Silian_post) => Silian_post.data.category).filter(Boolean))];
 
-const title = "从这里开始";
+const Silian_title = "从这里开始";
 ---
-
-<Layout title={title} description="新访客阅读指引">
+<Layout title={Silian_title} description="新访客阅读指引">
 	<main>
         <!-- Hero Section -->
         <section class="intro-hero animate-in">
@@ -50,9 +49,9 @@ const title = "从这里开始";
                 </h2>
             </div>
             <div class="category-cloud">
-                {categories.map(cat => (
-                    <a href={`/category/${cat}`} class="cat-pill">
-                        {cat}
+                {Silian_categories.map(Silian_cat => (
+                    <a href={`/category/${Silian_cat}`} class="cat-pill">
+                        {Silian_cat}
                     </a>
                 ))}
                 <a href="/category" class="cat-pill more">全部分类 &rarr;</a>
@@ -95,9 +94,9 @@ const title = "从这里开始";
                 <p class="section-desc">不知道读什么？先来看看最近的更新。</p>
             </div>
             <div class="featured-grid">
-			    {featuredPosts.map((post) => (
+			    {Silian_featuredPosts.map((Silian_post) => (
 				    <div class="post-wrapper">
-                        <PostCard post={post} />
+                        <PostCard post={Silian_post} />
                     </div>
 			    ))}
             </div>

@@ -19,7 +19,7 @@
             this.ctx = this.canvas.getContext('2d');
             this.particles = [];
             this.mouse = { x: null, y: null, radius: 150 };
-            
+
             // Configuration
             this.config = {
                 particleColor: 'rgba(0, 0, 0, 0.15)', // Light gray for day (approx #ececec)
@@ -42,15 +42,15 @@
 
         updateThemeColors() {
             // Check for current theme to adjust colors
-            const isDark = document.documentElement.getAttribute('data-theme') === 'nord';
-            if (isDark) {
+            const Silian_isDark = document.documentElement.getAttribute('data-theme') === 'nord';
+            if (Silian_isDark) {
                 this.config.particleColor = 'rgba(255, 255, 255, 0.25)';
                 this.config.lineColor = 'rgba(255, 255, 255, 0.15)';
                 this.canvas.style.zIndex = '0';
             } else {
-                // User requested very faint #f0f0f0-ish look. 
+                // User requested very faint #f0f0f0-ish look.
                 // On white bg, #f0f0f0 is invisible, so we use low opacity black to achieve "light gray" visual
-                this.config.particleColor = 'rgba(0, 0, 0, 0.15)'; 
+                this.config.particleColor = 'rgba(0, 0, 0, 0.15)';
                 this.config.lineColor = 'rgba(0, 0, 0, 0.08)';
                 this.canvas.style.zIndex = '-1';
             }
@@ -59,18 +59,18 @@
         resize() {
             this.canvas.width = window.innerWidth;
             this.canvas.height = window.innerHeight;
-            
+
             // Calculate appropriate number of particles based on screen area
             // Fewer particles = cleaner look
-            const area = this.canvas.width * this.canvas.height;
-            this.config.particleCount = Math.floor(area / 15000); 
+            const Silian_area = this.canvas.width * this.canvas.height;
+            this.config.particleCount = Math.floor(Silian_area / 15000);
 
             this.createParticles();
         }
 
         createParticles() {
             this.particles = [];
-            for (let i = 0; i < this.config.particleCount; i++) {
+            for (let Silian_i = 0; Silian_i < this.config.particleCount; Silian_i++) {
                 this.particles.push({
                     x: Math.random() * this.canvas.width,
                     y: Math.random() * this.canvas.height,
@@ -85,10 +85,10 @@
 
         handleEvents() {
             window.addEventListener('resize', () => this.resize());
-            
-            window.addEventListener('mousemove', (e) => {
-                this.mouse.x = e.x;
-                this.mouse.y = e.y;
+
+            window.addEventListener('mousemove', (Silian_e) => {
+                this.mouse.x = Silian_e.x;
+                this.mouse.y = Silian_e.y;
             });
 
             window.addEventListener('mouseleave', () => {
@@ -97,78 +97,78 @@
             });
 
             // Observer for theme changes to update color instantly
-            const observer = new MutationObserver((mutations) => {
-                mutations.forEach((mutation) => {
-                    if (mutation.type === 'attributes' && mutation.attributeName === 'data-theme') {
+            const Silian_observer = new MutationObserver((Silian_mutations) => {
+                Silian_mutations.forEach((Silian_mutation) => {
+                    if (Silian_mutation.type === 'attributes' && Silian_mutation.attributeName === 'data-theme') {
                         this.updateThemeColors();
                     }
                 });
             });
-            observer.observe(document.documentElement, { attributes: true });
+            Silian_observer.observe(document.documentElement, { attributes: true });
         }
 
         draw() {
             this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-            
-            for (let i = 0; i < this.particles.length; i++) {
-                let p = this.particles[i];
+
+            for (let Silian_i = 0; Silian_i < this.particles.length; Silian_i++) {
+                let Silian_p = this.particles[Silian_i];
 
                 // 1. Move
-                p.x += p.vx;
-                p.y += p.vy;
+                Silian_p.x += Silian_p.vx;
+                Silian_p.y += Silian_p.vy;
 
                 // 2. Mouse Repulsion / Attraction
                 if (this.mouse.x != null) {
-                    let dx = this.mouse.x - p.x;
-                    let dy = this.mouse.y - p.y;
-                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    let Silian_dx = this.mouse.x - Silian_p.x;
+                    let Silian_dy = this.mouse.y - Silian_p.y;
+                    let Silian_distance = Math.sqrt(Silian_dx * Silian_dx + Silian_dy * Silian_dy);
 
                     // Connect Mouse to Particle
-                    if (distance < this.mouse.radius) {
+                    if (Silian_distance < this.mouse.radius) {
                         this.ctx.beginPath();
                         this.ctx.strokeStyle = this.config.lineColor;
-                        this.ctx.lineWidth = 1 - (distance / this.mouse.radius);
-                        this.ctx.moveTo(p.x, p.y);
+                        this.ctx.lineWidth = 1 - (Silian_distance / this.mouse.radius);
+                        this.ctx.moveTo(Silian_p.x, Silian_p.y);
                         this.ctx.lineTo(this.mouse.x, this.mouse.y);
                         this.ctx.stroke();
                     }
 
-                    if (distance < this.mouse.radius) {
-                        const forceDirectionX = dx / distance;
-                        const forceDirectionY = dy / distance;
-                        const force = (this.mouse.radius - distance) / this.mouse.radius;
-                        const directionX = forceDirectionX * force * this.config.repulseForce;
-                        const directionY = forceDirectionY * force * this.config.repulseForce;
+                    if (Silian_distance < this.mouse.radius) {
+                        const Silian_forceDirectionX = Silian_dx / Silian_distance;
+                        const Silian_forceDirectionY = Silian_dy / Silian_distance;
+                        const Silian_force = (this.mouse.radius - Silian_distance) / this.mouse.radius;
+                        const Silian_directionX = Silian_forceDirectionX * Silian_force * this.config.repulseForce;
+                        const Silian_directionY = Silian_forceDirectionY * Silian_force * this.config.repulseForce;
 
                         // Repulse (push away)
-                        p.x -= directionX;
-                        p.y -= directionY;
+                        Silian_p.x -= Silian_directionX;
+                        Silian_p.y -= Silian_directionY;
                     }
                 }
 
                 // 3. Bounce off edges
-                if (p.x < 0 || p.x > this.canvas.width) p.vx = -p.vx;
-                if (p.y < 0 || p.y > this.canvas.height) p.vy = -p.vy;
+                if (Silian_p.x < 0 || Silian_p.x > this.canvas.width) Silian_p.vx = -Silian_p.vx;
+                if (Silian_p.y < 0 || Silian_p.y > this.canvas.height) Silian_p.vy = -Silian_p.vy;
 
                 // 4. Draw Particle
                 this.ctx.fillStyle = this.config.particleColor;
                 this.ctx.beginPath();
-                this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                this.ctx.arc(Silian_p.x, Silian_p.y, Silian_p.size, 0, Math.PI * 2);
                 this.ctx.fill();
 
                 // 5. Draw Connections
-                for (let j = i; j < this.particles.length; j++) {
-                    let p2 = this.particles[j];
-                    let dx = p.x - p2.x;
-                    let dy = p.y - p2.y;
-                    let distance = Math.sqrt(dx*dx + dy*dy);
+                for (let Silian_j = Silian_i; Silian_j < this.particles.length; Silian_j++) {
+                    let Silian_p2 = this.particles[Silian_j];
+                    let Silian_dx = Silian_p.x - Silian_p2.x;
+                    let Silian_dy = Silian_p.y - Silian_p2.y;
+                    let Silian_distance = Math.sqrt(Silian_dx*Silian_dx + Silian_dy*Silian_dy);
 
-                    if (distance < this.config.connectionDistance) {
+                    if (Silian_distance < this.config.connectionDistance) {
                         this.ctx.beginPath();
                         this.ctx.strokeStyle = this.config.lineColor;
-                        this.ctx.lineWidth = 1 - (distance / this.config.connectionDistance); // Fade out line
-                        this.ctx.moveTo(p.x, p.y);
-                        this.ctx.lineTo(p2.x, p2.y);
+                        this.ctx.lineWidth = 1 - (Silian_distance / this.config.connectionDistance); // Fade out line
+                        this.ctx.moveTo(Silian_p.x, Silian_p.y);
+                        this.ctx.lineTo(Silian_p2.x, Silian_p2.y);
                         this.ctx.stroke();
                     }
                 }
@@ -184,8 +184,8 @@
     // Init on page load and astro transitions
     document.addEventListener('astro:page-load', () => {
         // Prevent multiple canvases if one already exists/running context (cleanup handled by replacement mostly but good to be safe)
-        const canvas = document.getElementById('bg-canvas');
-        if (canvas) {
+        const Silian_canvas = document.getElementById('bg-canvas');
+        if (Silian_canvas) {
             new ParticleNetwork();
         }
     });

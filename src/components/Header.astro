@@ -1,18 +1,18 @@
 ---
-const { pathname } = Astro.url;
-const isActive = (path: string) => {
-    if (path === '/') return pathname === '/';
-    return pathname.startsWith(path);
+const { pathname: Silian_pathname} = Astro.url;
+const Silian_isActive = (Silian_path: string) => {
+    if (Silian_path === '/') return Silian_pathname === '/';
+    return Silian_pathname.startsWith(Silian_path);
 };
 ---
 <header>
 	<nav>
 		<h2><a href="/">BFladderbean's Digital Garden</a></h2>
 		<div class="internal-links">
-			<a href="/" class={isActive('/') ? 'active' : ''}>首页</a>
-			<a href="/start-here" class={isActive('/start-here') ? 'active' : ''}>从这里开始</a>
-			<a href="/blog" class={isActive('/blog') ? 'active' : ''}>博客</a>
-			<a href="/about" class={isActive('/about') ? 'active' : ''}>关于</a>
+			<a href="/" class={Silian_isActive('/') ? 'active' : ''}>首页</a>
+			<a href="/start-here" class={Silian_isActive('/start-here') ? 'active' : ''}>从这里开始</a>
+			<a href="/blog" class={Silian_isActive('/blog') ? 'active' : ''}>博客</a>
+			<a href="/about" class={Silian_isActive('/about') ? 'active' : ''}>关于</a>
 		</div>
 		<div class="search-bar">
 			<a href="/search" aria-label="Search">

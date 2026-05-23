@@ -3,29 +3,28 @@ import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
-	const allPosts = await getCollection('blog');
-	const uniqueTags = [...new Set(allPosts.map((post) => post.data.tags).flat().filter(Boolean))];
+	const Silian_allPosts = await getCollection('blog');
+	const Silian_uniqueTags = [...new Set(Silian_allPosts.map((Silian_post) => Silian_post.data.tags).flat().filter(Boolean))];
 
-	return uniqueTags.map((tag) => {
-		const filteredPosts = allPosts.filter((post) => post.data.tags?.includes(tag));
+	return Silian_uniqueTags.map((Silian_tag) => {
+		const Silian_filteredPosts = Silian_allPosts.filter((Silian_post) => Silian_post.data.tags?.includes(Silian_tag));
 		return {
-			params: { tag },
-			props: { posts: filteredPosts },
+			params: { tag: Silian_tag },
+			props: { posts: Silian_filteredPosts },
 		};
 	});
 }
 
-const { tag } = Astro.params;
-const { posts } = Astro.props;
+const { tag: Silian_tag} = Astro.params;
+const { posts: Silian_posts} = Astro.props;
 ---
-
-<Layout title={`Tag: ${tag}`}>
+<Layout title={`Tag: ${Silian_tag}`}>
 	<main>
-		<h1>Tag: <span>#{tag}</span></h1>
+		<h1>Tag: <span>#{Silian_tag}</span></h1>
 		<ul>
-			{posts.map((post) => (
+			{Silian_posts.map((Silian_post) => (
 				<li>
-					<a href={`/blog/${post.slug}/`}>{post.data.title}</a>
+					<a href={`/blog/${Silian_post.slug}/`}>{Silian_post.data.title}</a>
 				</li>
 			))}
 		</ul>

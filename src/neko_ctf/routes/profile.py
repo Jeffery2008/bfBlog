@@ -16,137 +16,138 @@ def register_profile_routes(app) -> None:
 
     @app.route("/profile/<username>", endpoint="public.profile_view")
     def profile_view(username: str):
-        user = User.query.filter_by(username=username).first()
-        if user is None:
+        Silian_username = username
+        Silian_user = User.query.filter_by(username=Silian_username).first()
+        if Silian_user is None:
             abort(404)
 
-        is_self = current_user.is_authenticated and current_user.id == user.id
+        Silian_is_self = current_user.is_authenticated and current_user.id == Silian_user.id
 
-        score_row = (
+        Silian_score_row = (
             db.session.query(
                 func.coalesce(func.sum(Submission.awarded_points), 0).label("score"),
                 func.count(func.distinct(Submission.challenge_id)).label("solves"),
                 func.max(Submission.created_at).label("last_submit"),
                 func.min(Submission.created_at).label("first_solve"),
             )
-            .filter(Submission.user_id == user.id, Submission.is_correct.is_(True))
+            .filter(Submission.user_id == Silian_user.id, Submission.is_correct.is_(True))
             .one()
         )
 
-        total_score = int(score_row.score or 0)
-        solve_count = score_row.solves or 0
-        last_submit = score_row.last_submit
-        first_solve = score_row.first_solve
+        Silian_total_score = int(Silian_score_row.score or 0)
+        Silian_solve_count = Silian_score_row.solves or 0
+        Silian_last_submit = Silian_score_row.last_submit
+        Silian_first_solve = Silian_score_row.first_solve
 
-        total_submissions = Submission.query.filter_by(user_id=user.id).count()
+        Silian_total_submissions = Submission.query.filter_by(user_id=Silian_user.id).count()
 
-        accuracy_ratio = None
-        if total_submissions:
-            accuracy_ratio = solve_count / total_submissions
+        Silian_accuracy_ratio = None
+        if Silian_total_submissions:
+            Silian_accuracy_ratio = Silian_solve_count / Silian_total_submissions
 
-        category_rows = (
+        Silian_category_rows = (
             db.session.query(
                 Challenge.category.label("category"),
                 func.count(func.distinct(Challenge.id)).label("count"),
             )
             .join(Submission, Submission.challenge_id == Challenge.id)
-            .filter(Submission.user_id == user.id, Submission.is_correct.is_(True))
+            .filter(Submission.user_id == Silian_user.id, Submission.is_correct.is_(True))
             .group_by(Challenge.category)
             .order_by(func.count(func.distinct(Challenge.id)).desc())
             .all()
         )
 
-        category_breakdown = [
+        Silian_category_breakdown = [
             {
-                "category": row.category,
-                "count": row.count,
-                "percentage": (row.count / solve_count * 100) if solve_count else 0,
+                "category": Silian_row.category,
+                "count": Silian_row.count,
+                "percentage": (Silian_row.count / Silian_solve_count * 100) if Silian_solve_count else 0,
             }
-            for row in category_rows
+            for Silian_row in Silian_category_rows
         ]
 
-        solved_rows = (
+        Silian_solved_rows = (
             db.session.query(Submission, Challenge, ChallengeFlag)
             .join(Challenge, Challenge.id == Submission.challenge_id)
             .outerjoin(ChallengeFlag, ChallengeFlag.id == Submission.challenge_flag_id)
-            .filter(Submission.user_id == user.id, Submission.is_correct.is_(True))
+            .filter(Submission.user_id == Silian_user.id, Submission.is_correct.is_(True))
             .order_by(Submission.created_at.desc())
             .all()
         )
 
-        solved_map: dict[int, dict[str, object]] = {}
-        for submission, challenge, flag in solved_rows:
-            entry = solved_map.get(challenge.id)
-            if entry is None:
-                entry = {
-                    "id": challenge.id,
-                    "title": challenge.title,
-                    "category": challenge.category,
-                    "difficulty": challenge.difficulty,
-                    "points": challenge.points,
-                    "solved_at": submission.created_at,
-                    "total_stages": len(challenge.flags),
+        Silian_solved_map: dict[int, dict[str, object]] = {}
+        for Silian_submission, Silian_challenge, Silian_flag in Silian_solved_rows:
+            Silian_entry = Silian_solved_map.get(Silian_challenge.id)
+            if Silian_entry is None:
+                Silian_entry = {
+                    "id": Silian_challenge.id,
+                    "title": Silian_challenge.title,
+                    "category": Silian_challenge.category,
+                    "difficulty": Silian_challenge.difficulty,
+                    "points": Silian_challenge.points,
+                    "solved_at": Silian_submission.created_at,
+                    "total_stages": len(Silian_challenge.flags),
                     "stage_ids": set(),
-                    "latest_stage_label": flag.label if flag else "完整解题",
+                    "latest_stage_label": Silian_flag.label if Silian_flag else "完整解题",
                 }
-                solved_map[challenge.id] = entry
+                Silian_solved_map[Silian_challenge.id] = Silian_entry
             else:
-                if submission.created_at > entry["solved_at"]:
-                    entry["solved_at"] = submission.created_at
-                    if flag:
-                        entry["latest_stage_label"] = flag.label
+                if Silian_submission.created_at > Silian_entry["solved_at"]:
+                    Silian_entry["solved_at"] = Silian_submission.created_at
+                    if Silian_flag:
+                        Silian_entry["latest_stage_label"] = Silian_flag.label
 
-            stage_ids: set = entry["stage_ids"]  # type: ignore[assignment]
-            stage_ids.add(flag.id if flag else None)
+            Silian_stage_ids: set = Silian_entry["stage_ids"]  # type: ignore[assignment]
+            Silian_stage_ids.add(Silian_flag.id if Silian_flag else None)
 
-        solved_challenges = []
-        for entry in solved_map.values():
-            stage_ids: set = entry.pop("stage_ids")  # type: ignore[assignment]
-            total_stages = entry["total_stages"]  # type: ignore[index]
-            solved_stage_count = 0
-            if total_stages:
-                solved_stage_count = len({sid for sid in stage_ids if sid is not None})
-            elif stage_ids:
-                solved_stage_count = 1
+        Silian_solved_challenges = []
+        for Silian_entry in Silian_solved_map.values():
+            Silian_stage_ids: set = Silian_entry.pop("stage_ids")  # type: ignore[assignment]
+            Silian_total_stages = Silian_entry["total_stages"]  # type: ignore[index]
+            Silian_solved_stage_count = 0
+            if Silian_total_stages:
+                Silian_solved_stage_count = len({Silian_sid for Silian_sid in Silian_stage_ids if Silian_sid is not None})
+            elif Silian_stage_ids:
+                Silian_solved_stage_count = 1
 
-            stage_progress = None
-            if total_stages:
-                stage_progress = {
-                    "solved": solved_stage_count,
-                    "total": total_stages,
-                    "is_complete": solved_stage_count >= total_stages,
+            Silian_stage_progress = None
+            if Silian_total_stages:
+                Silian_stage_progress = {
+                    "solved": Silian_solved_stage_count,
+                    "total": Silian_total_stages,
+                    "is_complete": Silian_solved_stage_count >= Silian_total_stages,
                 }
 
-            entry["stage_progress"] = stage_progress
+            Silian_entry["stage_progress"] = Silian_stage_progress
             
             # Only include challenges where all flags are solved
-            if stage_progress is None or stage_progress["is_complete"]:
-                solved_challenges.append(entry)
+            if Silian_stage_progress is None or Silian_stage_progress["is_complete"]:
+                Silian_solved_challenges.append(Silian_entry)
 
-        solved_challenges.sort(key=lambda item: item["solved_at"], reverse=True)
+        Silian_solved_challenges.sort(key=lambda Silian_item: Silian_item["solved_at"], reverse=True)
 
-        recent_rows = (
+        Silian_recent_rows = (
             db.session.query(Submission, Challenge)
             .join(Challenge, Challenge.id == Submission.challenge_id)
-            .filter(Submission.user_id == user.id)
+            .filter(Submission.user_id == Silian_user.id)
             .order_by(Submission.created_at.desc())
             .limit(8)
             .all()
         )
 
-        recent_activity = [
+        Silian_recent_activity = [
             {
-                "challenge_id": challenge.id,
-                "title": challenge.title,
-                "category": challenge.category,
-                "points": submission.awarded_points if submission.is_correct else 0,
-                "is_correct": submission.is_correct,
-                "submitted_at": submission.created_at,
+                "challenge_id": Silian_challenge.id,
+                "title": Silian_challenge.title,
+                "category": Silian_challenge.category,
+                "points": Silian_submission.awarded_points if Silian_submission.is_correct else 0,
+                "is_correct": Silian_submission.is_correct,
+                "submitted_at": Silian_submission.created_at,
             }
-            for submission, challenge in recent_rows
+            for Silian_submission, Silian_challenge in Silian_recent_rows
         ]
 
-        leaderboard_rows = (
+        Silian_leaderboard_rows = (
             db.session.query(
                 User.id.label("user_id"),
                 func.coalesce(func.sum(Submission.awarded_points), 0).label("score"),
@@ -162,30 +163,30 @@ def register_profile_routes(app) -> None:
             .all()
         )
 
-        rank = None
-        for idx, row in enumerate(leaderboard_rows, start=1):
-            if row.user_id == user.id:
-                rank = idx
+        Silian_rank = None
+        for Silian_idx, Silian_row in enumerate(Silian_leaderboard_rows, start=1):
+            if Silian_row.user_id == Silian_user.id:
+                Silian_rank = Silian_idx
                 break
 
-        profile_stats = {
-            "score": total_score,
-            "solves": solve_count,
-            "last_submit": last_submit,
-            "first_solve": first_solve,
-            "total_submissions": total_submissions,
-            "accuracy_percentage": round(accuracy_ratio * 100, 1) if accuracy_ratio is not None else None,
-            "rank": rank,
+        Silian_profile_stats = {
+            "score": Silian_total_score,
+            "solves": Silian_solve_count,
+            "last_submit": Silian_last_submit,
+            "first_solve": Silian_first_solve,
+            "total_submissions": Silian_total_submissions,
+            "accuracy_percentage": round(Silian_accuracy_ratio * 100, 1) if Silian_accuracy_ratio is not None else None,
+            "rank": Silian_rank,
         }
 
         return render_template(
             "profile.html",
-            user=user,
-            is_self=is_self,
-            profile_stats=profile_stats,
-            solved_challenges=solved_challenges,
-            recent_activity=recent_activity,
-            category_breakdown=category_breakdown,
+            user=Silian_user,
+            is_self=Silian_is_self,
+            profile_stats=Silian_profile_stats,
+            solved_challenges=Silian_solved_challenges,
+            recent_activity=Silian_recent_activity,
+            category_breakdown=Silian_category_breakdown,
         )
 
 

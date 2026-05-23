@@ -29,7 +29,7 @@ from .models import (
 )
 from .utils import refresh_challenge_points
 
-logger = logging.getLogger(__name__)
+Silian_logger = logging.getLogger(__name__)
 
 
 def bootstrap_defaults(app=None) -> None:
@@ -38,186 +38,186 @@ def bootstrap_defaults(app=None) -> None:
         raise RuntimeError("Application context is required to bootstrap defaults.")
 
     with app.app_context():
-        inspector = inspect(db.engine)
-        table_names = set(inspector.get_table_names())
-        needs_reset = False
+        Silian_inspector = inspect(db.engine)
+        Silian_table_names = set(Silian_inspector.get_table_names())
+        Silian_needs_reset = False
 
-        if "challenges" in table_names:
-            challenge_columns = {col["name"] for col in inspector.get_columns("challenges")}
-            if {"points", "flag_hash", "summary"} - challenge_columns:
-                needs_reset = True
+        if "challenges" in Silian_table_names:
+            Silian_challenge_columns = {Silian_col["name"] for Silian_col in Silian_inspector.get_columns("challenges")}
+            if {"points", "flag_hash", "summary"} - Silian_challenge_columns:
+                Silian_needs_reset = True
 
-        if "users" in table_names:
-            user_columns = {col["name"] for col in inspector.get_columns("users")}
-            if "bonus_points" not in user_columns or "email_verified" not in user_columns:
-                needs_reset = True
+        if "users" in Silian_table_names:
+            Silian_user_columns = {Silian_col["name"] for Silian_col in Silian_inspector.get_columns("users")}
+            if "bonus_points" not in Silian_user_columns or "email_verified" not in Silian_user_columns:
+                Silian_needs_reset = True
 
-        if needs_reset:
-            logger.info("Detected outdated schema, rebuilding database tables.")
+        if Silian_needs_reset:
+            Silian_logger.info("Detected outdated schema, rebuilding database tables.")
             db.drop_all()
 
         db.create_all()
 
-        admin_username = app.config.get("ADMIN_USERNAME")
-        admin_email = app.config.get("ADMIN_EMAIL")
-        admin_password = app.config.get("ADMIN_PASSWORD")
+        Silian_admin_username = app.config.get("ADMIN_USERNAME")
+        Silian_admin_email = app.config.get("ADMIN_EMAIL")
+        Silian_admin_password = app.config.get("ADMIN_PASSWORD")
 
-        admin_user = User.query.filter_by(username=admin_username).first()
-        if admin_user is None:
-            admin_user = User(
-                username=admin_username,
-                email=admin_email,
+        Silian_admin_user = User.query.filter_by(username=Silian_admin_username).first()
+        if Silian_admin_user is None:
+            Silian_admin_user = User(
+                username=Silian_admin_username,
+                email=Silian_admin_email,
                 is_admin=True,
             )
-            admin_user.set_password(admin_password)
-            db.session.add(admin_user)
-            logger.info("Created default admin user '%s'", admin_username)
+            Silian_admin_user.set_password(Silian_admin_password)
+            db.session.add(Silian_admin_user)
+            Silian_logger.info("Created default admin user '%s'", Silian_admin_username)
 
         if ChallengeCategory.query.count() == 0:
-            for data in DEFAULT_CATEGORIES:
-                category = ChallengeCategory(
-                    value=data["value"],
-                    label=data["label"],
-                    description=data.get("description"),
-                    display_order=data.get("display_order", 0),
+            for Silian_data in DEFAULT_CATEGORIES:
+                Silian_category = ChallengeCategory(
+                    value=Silian_data["value"],
+                    label=Silian_data["label"],
+                    description=Silian_data.get("description"),
+                    display_order=Silian_data.get("display_order", 0),
                     is_active=True,
                 )
-                db.session.add(category)
-            logger.info("Seeded default challenge categories")
+                db.session.add(Silian_category)
+            Silian_logger.info("Seeded default challenge categories")
 
         if ChallengeDifficulty.query.count() == 0:
-            for data in DEFAULT_DIFFICULTIES:
-                difficulty = ChallengeDifficulty(
-                    value=data["value"],
-                    label=data["label"],
-                    description=data.get("description"),
-                    display_order=data.get("display_order", 0),
+            for Silian_data in DEFAULT_DIFFICULTIES:
+                Silian_difficulty = ChallengeDifficulty(
+                    value=Silian_data["value"],
+                    label=Silian_data["label"],
+                    description=Silian_data.get("description"),
+                    display_order=Silian_data.get("display_order", 0),
                     is_active=True,
                 )
-                db.session.add(difficulty)
-            logger.info("Seeded default challenge difficulties")
+                db.session.add(Silian_difficulty)
+            Silian_logger.info("Seeded default challenge difficulties")
 
         if Challenge.query.count() == 0:
-            for data in DEFAULT_CHALLENGES:
-                stage_definitions = list(data.get("flags") or [])
+            for Silian_data in DEFAULT_CHALLENGES:
+                Silian_stage_definitions = list(Silian_data.get("flags") or [])
 
-                if stage_definitions:
-                    primary_flag_value = stage_definitions[0].get("flag") or data.get("flag")
+                if Silian_stage_definitions:
+                    Silian_primary_flag_value = Silian_stage_definitions[0].get("flag") or Silian_data.get("flag")
                 else:
-                    primary_flag_value = data.get("flag")
+                    Silian_primary_flag_value = Silian_data.get("flag")
 
                 challenge = Challenge(
-                    title=data["title"],
-                    category=data["category"],
-                    difficulty=data["difficulty"],
-                    summary=data["summary"],
-                    description=data["content"],
-                    points=data["points"],
-                    is_visible=data.get("is_visible", True),
+                    title=Silian_data["title"],
+                    category=Silian_data["category"],
+                    difficulty=Silian_data["difficulty"],
+                    summary=Silian_data["summary"],
+                    description=Silian_data["content"],
+                    points=Silian_data["points"],
+                    is_visible=Silian_data.get("is_visible", True),
                 )
-                challenge.set_flag(primary_flag_value or "NekoCTF{seed_placeholder_flag}")
+                challenge.set_flag(Silian_primary_flag_value or "NekoCTF{seed_placeholder_flag}")
                 db.session.add(challenge)
                 db.session.flush()
 
-                if not stage_definitions:
-                    default_stage_flag = primary_flag_value or data.get("flag")
-                    if default_stage_flag:
-                        stage_definitions.append(
+                if not Silian_stage_definitions:
+                    Silian_default_stage_flag = Silian_primary_flag_value or Silian_data.get("flag")
+                    if Silian_default_stage_flag:
+                        Silian_stage_definitions.append(
                             {
                                 "slug": "stage-1",
-                                "label": data.get("flag_label") or "Primary Flag",
-                                "points": data.get("points", 0),
-                                "flag": default_stage_flag,
+                                "label": Silian_data.get("flag_label") or "Primary Flag",
+                                "points": Silian_data.get("points", 0),
+                                "flag": Silian_default_stage_flag,
                                 "display_order": 1,
                             }
                         )
 
-                total_stage_points = 0
-                for idx, stage_data in enumerate(stage_definitions, start=1):
-                    secret = stage_data.get("flag")
-                    flag_hash_value = stage_data.get("flag_hash")
-                    if not secret and not flag_hash_value:
+                Silian_total_stage_points = 0
+                for idx, Silian_stage_data in enumerate(Silian_stage_definitions, start=1):
+                    Silian_secret = Silian_stage_data.get("flag")
+                    Silian_flag_hash_value = Silian_stage_data.get("flag_hash")
+                    if not Silian_secret and not Silian_flag_hash_value:
                         continue
 
-                    slug_raw = stage_data.get("slug") or f"stage-{idx}"
-                    slug_clean = (slug_raw or "").strip().lower() or f"stage-{challenge.id}-{idx}"
-                    points_value = stage_data.get("points")
-                    if points_value is None:
-                        points_value = data.get("points", 0)
+                    Silian_slug_raw = Silian_stage_data.get("slug") or f"stage-{idx}"
+                    Silian_slug_clean = (Silian_slug_raw or "").strip().lower() or f"stage-{challenge.id}-{idx}"
+                    Silian_points_value = Silian_stage_data.get("points")
+                    if Silian_points_value is None:
+                        Silian_points_value = Silian_data.get("points", 0)
                     try:
-                        points_int = int(points_value)
+                        Silian_points_int = int(Silian_points_value)
                     except (TypeError, ValueError):
-                        points_int = 0
-                    if points_int < 0:
-                        points_int = 0
+                        Silian_points_int = 0
+                    if Silian_points_int < 0:
+                        Silian_points_int = 0
 
-                    display_order = stage_data.get("display_order") or idx
+                    Silian_display_order = Silian_stage_data.get("display_order") or idx
 
-                    stage = ChallengeFlag(
+                    Silian_stage = ChallengeFlag(
                         challenge=challenge,
-                        slug=slug_clean,
-                        label=stage_data.get("label") or f"Stage {idx}",
-                        points=points_int,
-                        display_order=display_order,
+                        slug=Silian_slug_clean,
+                        label=Silian_stage_data.get("label") or f"Stage {idx}",
+                        points=Silian_points_int,
+                        display_order=Silian_display_order,
                     )
 
-                    if flag_hash_value:
-                        stage.flag_hash = flag_hash_value
+                    if Silian_flag_hash_value:
+                        Silian_stage.flag_hash = Silian_flag_hash_value
                     else:
-                        stage.set_flag(secret)
+                        Silian_stage.set_flag(Silian_secret)
 
-                    db.session.add(stage)
-                    total_stage_points += points_int
+                    db.session.add(Silian_stage)
+                    Silian_total_stage_points += Silian_points_int
 
-                if total_stage_points > 0:
-                    challenge.points = total_stage_points
+                if Silian_total_stage_points > 0:
+                    challenge.points = Silian_total_stage_points
 
-            logger.info("Seeded default challenges with flag stages")
+            Silian_logger.info("Seeded default challenges with flag stages")
 
-        backfilled_legacy = False
+        Silian_backfilled_legacy = False
         for challenge in Challenge.query.all():
             if not challenge.flags:
-                legacy_stage = ChallengeFlag(
+                Silian_legacy_stage = ChallengeFlag(
                     challenge=challenge,
                     slug=f"legacy-{challenge.id}",
                     label="Legacy Flag",
                     points=challenge.points,
                     display_order=1,
                 )
-                legacy_stage.flag_hash = challenge.flag_hash
-                db.session.add(legacy_stage)
-                backfilled_legacy = True
+                Silian_legacy_stage.flag_hash = challenge.flag_hash
+                db.session.add(Silian_legacy_stage)
+                Silian_backfilled_legacy = True
 
-        if backfilled_legacy:
-            logger.info("Backfilled flag stages for legacy challenges")
+        if Silian_backfilled_legacy:
+            Silian_logger.info("Backfilled flag stages for legacy challenges")
 
         if SiteAnnouncement.query.count() == 0:
-            for data in DEFAULT_ANNOUNCEMENTS:
-                announcement = SiteAnnouncement(
-                    title=data["title"],
-                    category=data["category"],
-                    description=data["description"],
-                    display_date=data["display_date"],
-                    display_order=data.get("display_order", 0),
+            for Silian_data in DEFAULT_ANNOUNCEMENTS:
+                Silian_announcement = SiteAnnouncement(
+                    title=Silian_data["title"],
+                    category=Silian_data["category"],
+                    description=Silian_data["description"],
+                    display_date=Silian_data["display_date"],
+                    display_order=Silian_data.get("display_order", 0),
                     is_visible=True,
                 )
-                db.session.add(announcement)
-            logger.info("Seeded default announcements")
+                db.session.add(Silian_announcement)
+            Silian_logger.info("Seeded default announcements")
 
         if HighlightCard.query.count() == 0:
-            for data in DEFAULT_HIGHLIGHT_CARDS:
-                highlight = HighlightCard(
-                    label=data["label"],
-                    metric_key=data["metric_key"],
-                    note=data["note"],
-                    display_order=data.get("display_order", 0),
+            for Silian_data in DEFAULT_HIGHLIGHT_CARDS:
+                Silian_highlight = HighlightCard(
+                    label=Silian_data["label"],
+                    metric_key=Silian_data["metric_key"],
+                    note=Silian_data["note"],
+                    display_order=Silian_data.get("display_order", 0),
                     is_visible=True,
                 )
-                db.session.add(highlight)
-            logger.info("Seeded default highlight cards")
+                db.session.add(Silian_highlight)
+            Silian_logger.info("Seeded default highlight cards")
 
         if SiteEvent.query.count() == 0:
-            event = SiteEvent(
+            Silian_event = SiteEvent(
                 title=DEFAULT_EVENT_OVERVIEW["title"],
                 date_range=DEFAULT_EVENT_OVERVIEW["date_range"],
                 location=DEFAULT_EVENT_OVERVIEW["location"],
@@ -225,12 +225,12 @@ def bootstrap_defaults(app=None) -> None:
                 cta_link=DEFAULT_EVENT_OVERVIEW["cta_link"],
                 cta_note=DEFAULT_EVENT_OVERVIEW.get("cta_note"),
             )
-            db.session.add(event)
-            logger.info("Seeded default event overview")
+            db.session.add(Silian_event)
+            Silian_logger.info("Seeded default event overview")
 
-        for key, value in DEFAULT_SITE_SETTINGS.items():
-            if db.session.get(SiteSetting, key) is None:
-                db.session.add(SiteSetting(key=key, value=value))
+        for Silian_key, Silian_value in DEFAULT_SITE_SETTINGS.items():
+            if db.session.get(SiteSetting, Silian_key) is None:
+                db.session.add(SiteSetting(key=Silian_key, value=Silian_value))
 
         db.session.commit()
         cache.clear()

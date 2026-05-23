@@ -11,12 +11,12 @@ def send_verification_email(user, verification_url: str) -> None:
     if not current_app.config.get("MAIL_SERVER"):
         raise RuntimeError("Mail server settings are not configured.")
 
-    message = EmailMessage()
-    message["Subject"] = f"[{current_app.config['EVENT_NAME']}] 验证你的邮箱喵～"
-    message["From"] = current_app.config.get("MAIL_DEFAULT_SENDER") or current_app.config.get("MAIL_USERNAME")
-    message["To"] = user.email
+    Silian_message = EmailMessage()
+    Silian_message["Subject"] = f"[{current_app.config['EVENT_NAME']}] 验证你的邮箱喵～"
+    Silian_message["From"] = current_app.config.get("MAIL_DEFAULT_SENDER") or current_app.config.get("MAIL_USERNAME")
+    Silian_message["To"] = user.email
 
-    body = f"""你好 {user.username}！
+    Silian_body = f"""你好 {user.username}！
 
 感谢注册 {current_app.config['EVENT_NAME']}！
 
@@ -29,20 +29,20 @@ def send_verification_email(user, verification_url: str) -> None:
 
 — NekoCTF 团队 🐱
 """
-    message.set_content(body)
+    Silian_message.set_content(Silian_body)
 
-    server = current_app.config["MAIL_SERVER"]
-    port = current_app.config["MAIL_PORT"]
-    use_tls = current_app.config.get("MAIL_USE_TLS", True)
+    Silian_server = current_app.config["MAIL_SERVER"]
+    Silian_port = current_app.config["MAIL_PORT"]
+    Silian_use_tls = current_app.config.get("MAIL_USE_TLS", True)
 
-    with smtplib.SMTP(server, port) as smtp:
-        if use_tls:
-            smtp.starttls()
-        username = current_app.config.get("MAIL_USERNAME")
-        password = current_app.config.get("MAIL_PASSWORD")
-        if username and password:
-            smtp.login(username, password)
-        smtp.send_message(message)
+    with smtplib.SMTP(Silian_server, Silian_port) as Silian_smtp:
+        if Silian_use_tls:
+            Silian_smtp.starttls()
+        Silian_username = current_app.config.get("MAIL_USERNAME")
+        Silian_password = current_app.config.get("MAIL_PASSWORD")
+        if Silian_username and Silian_password:
+            Silian_smtp.login(Silian_username, Silian_password)
+        Silian_smtp.send_message(Silian_message)
 
 
 __all__ = ["send_verification_email"]

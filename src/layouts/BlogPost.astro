@@ -1,44 +1,43 @@
-﻿---
+---
 import Layout from './Layout.astro';
 import Author from '../components/Author.astro';
 import BlogNav from '../components/BlogNav.astro';
 import { getCollection } from 'astro:content';
 
-const { title, description, pubDate, updatedDate, heroImage, tags, category } = Astro.props;
+const { title: Silian_title, description: Silian_description, pubDate: Silian_pubDate, updatedDate: Silian_updatedDate, heroImage: Silian_heroImage, tags: Silian_tags, category: Silian_category} = Astro.props;
 
 // Get all posts for client-side navigation context
-const allPosts = (await getCollection('blog')).sort(
-(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+const Silian_allPosts = (await getCollection('blog')).sort(
+(Silian_a, Silian_b) => Silian_b.data.pubDate.valueOf() - Silian_a.data.pubDate.valueOf()
 );
 
-const simplePosts = allPosts.map(p => ({
-    slug: p.slug,
-    title: p.data.title,
-    category: p.data.category,
-    tags: p.data.tags || []
+const Silian_simplePosts = Silian_allPosts.map(Silian_p => ({
+    slug: Silian_p.slug,
+    title: Silian_p.data.title,
+    category: Silian_p.data.category,
+    tags: Silian_p.data.tags || []
 }));
 ---
-
-<Layout title={title} description={description}>
+<Layout title={Silian_title} description={Silian_description}>
 <main>
-        <BlogNav tags={tags} />
+        <BlogNav tags={Silian_tags} />
 <article>
 <div class="hero-image">
-{heroImage && <img width={1020} height={510} src={heroImage} alt="" />}
+{Silian_heroImage && <img width={1020} height={510} src={Silian_heroImage} alt="" />}
 </div>
 <div class="prose">
 <div class="title">
 <div class="date">
-{pubDate && <time datetime={pubDate.toISOString()}>
-{pubDate.toLocaleDateString('zh-CN', {
+{Silian_pubDate && <time datetime={Silian_pubDate.toISOString()}>
+{Silian_pubDate.toLocaleDateString('zh-CN', {
 year: 'numeric',
 month: 'short',
 day: 'numeric',
 })}
 </time>}
-{updatedDate && <div class="last-updated-on">
-Last updated on <time datetime={updatedDate.toISOString()}>
-{updatedDate.toLocaleDateString('zh-CN', {
+{Silian_updatedDate && <div class="last-updated-on">
+Last updated on <time datetime={Silian_updatedDate.toISOString()}>
+{Silian_updatedDate.toLocaleDateString('zh-CN', {
 year: 'numeric',
 month: 'short',
 day: 'numeric',
@@ -46,26 +45,26 @@ day: 'numeric',
 </time>
 </div>}
 </div>
-<h1>{title}</h1>
+<h1>{Silian_title}</h1>
                     <!-- Back Button: Only show if we have context -->
                     <div id="back-nav" style="display: none; margin-bottom: 1rem;">
                         <a href="#" class="back-link">&larr; 返回列表</a>
                     </div>
-                    
-                    {category && <div class="category">分类: <a href={`/category/${category}/`}>{category}</a></div>}
-                    {tags && <div class="tags">
-                       <span class="label">当前标签: </span> 
-                       {tags.map(tag => (
+
+                    {Silian_category && <div class="category">分类: <a href={`/category/${Silian_category}/`}>{Silian_category}</a></div>}
+                    {Silian_tags && <div class="tags">
+                       <span class="label">当前标签: </span>
+                       {Silian_tags.map(Silian_tag => (
                            /* Update link to use query param for Tag Cloud page */
-                           <a href={`/tags?tags=${tag}`} class="tag">#{tag}</a>
+                           <a href={`/tags?tags=${Silian_tag}`} class="tag">#{Silian_tag}</a>
                        ))}
                     </div>}
 <hr />
 </div>
 <slot />
-                
+
                 <Author />
-                
+
                 <!-- Smart Navigation -->
                 <nav class="post-navigation" id="post-nav" style="display: none;">
                     <a href="#" id="prev-post" class="nav-item prev">
@@ -80,7 +79,7 @@ day: 'numeric',
                             <span class="nav-title"></span>
                         </div>
                     </a>
-                    
+
                     <a href="#" id="next-post" class="nav-item next">
                          <div class="nav-text">
                             <span class="label">下一篇</span>
@@ -94,62 +93,62 @@ day: 'numeric',
                         </div>
                     </a>
                 </nav>
-                
+
 
 </div>
 </article>
 </main>
 </Layout>
 
-<script define:vars={{ simplePosts, currentSlug: Astro.params.slug }}>
+<script define:vars={{ Silian_simplePosts, currentSlug: Astro.params.slug }}>
     document.addEventListener('astro:page-load', () => {
         // --- 1. Back Navigation Logic ---
-        const backNav = document.getElementById('back-nav');
-        const backLink = backNav ? backNav.querySelector('a') : null;
-        
-        let navContext = { type: 'all', data: '' };
-        try {
-            const saved = sessionStorage.getItem('blog_nav_context');
-            if (saved) navContext = JSON.parse(saved);
-        } catch (e) { console.error(e); }
+        const Silian_backNav = document.getElementById('back-nav');
+        const Silian_backLink = Silian_backNav ? Silian_backNav.querySelector('a') : null;
 
-        if (backNav && backLink) {
-             let backUrl = '/blog';
-             let backText = '返回全部文章';
-             
-             if (navContext.type === 'category' && navContext.data) {
-                 backUrl = `/category/${navContext.data}`;
-                 backText = `返回分类: ${navContext.data}`;
-             } else if (navContext.type === 'tags' && navContext.data) {
+        let Silian_navContext = { type: 'all', data: '' };
+        try {
+            const Silian_saved = sessionStorage.getItem('blog_nav_context');
+            if (Silian_saved) Silian_navContext = JSON.parse(Silian_saved);
+        } catch (Silian_e) { console.error(Silian_e); }
+
+        if (Silian_backNav && Silian_backLink) {
+             let Silian_backUrl = '/blog';
+             let Silian_backText = '返回全部文章';
+
+             if (Silian_navContext.type === 'category' && Silian_navContext.data) {
+                 Silian_backUrl = `/category/${Silian_navContext.data}`;
+                 Silian_backText = `返回分类: ${Silian_navContext.data}`;
+             } else if (Silian_navContext.type === 'tags' && Silian_navContext.data) {
                  // Return to tag cloud with query params
-                 backUrl = `/tags?tags=${navContext.data}`;
-                 backText = `返回标签: ${navContext.data}`;
+                 Silian_backUrl = `/tags?tags=${Silian_navContext.data}`;
+                 Silian_backText = `返回标签: ${Silian_navContext.data}`;
              }
-             
-             backLink.href = backUrl;
-             backLink.innerHTML = `&larr; ${backText}`;
-             backNav.style.display = 'block';
+
+             Silian_backLink.href = Silian_backUrl;
+             Silian_backLink.innerHTML = `&larr; ${Silian_backText}`;
+             Silian_backNav.style.display = 'block';
         }
 
         // --- 2. Smart Next/Prev Logic ---
-        let relevantPosts = simplePosts;
-        let contextLabel = '全部文章';
+        let Silian_relevantPosts = Silian_simplePosts;
+        let Silian_contextLabel = '全部文章';
 
         // Filter based on context
-        if (navContext.type === 'category' && navContext.data) {
-            relevantPosts = simplePosts.filter(p => p.category === navContext.data);
-            contextLabel = `分类: ${navContext.data}`;
-        } else if (navContext.type === 'tags' && navContext.data) {
+        if (Silian_navContext.type === 'category' && Silian_navContext.data) {
+            Silian_relevantPosts = Silian_simplePosts.filter(Silian_p => Silian_p.category === Silian_navContext.data);
+            Silian_contextLabel = `分类: ${Silian_navContext.data}`;
+        } else if (Silian_navContext.type === 'tags' && Silian_navContext.data) {
             // "data" is comma separated tags "tag1,tag2"
             // Logic: Include posts that have ANY of these tags?
             // The tag cloud usually filters via OR unless specified otherwise.
             // Let's assume URL param "tags" means the current filter set.
-            const filterTags = navContext.data.split(',');
-            if (filterTags.length > 0) {
-                 relevantPosts = simplePosts.filter(p => 
-                    p.tags.some(t => filterTags.includes(t))
+            const Silian_filterTags = Silian_navContext.data.split(',');
+            if (Silian_filterTags.length > 0) {
+                 Silian_relevantPosts = Silian_simplePosts.filter(Silian_p =>
+                    Silian_p.tags.some(Silian_t => Silian_filterTags.includes(Silian_t))
                 );
-                contextLabel = `标签筛选`;
+                Silian_contextLabel = `标签筛选`;
             }
         }
 
@@ -157,36 +156,36 @@ day: 'numeric',
         // Astro.params.slug might be undefined in client script, passing via define:vars
         // Wait, Astro.params.slug is for the route. We can get it from window.location or props.
         // Actually passed simplePosts via define:vars, passing currentSlug too.
-        
-        let currentIndex = -1;
+
+        let Silian_currentIndex = -1;
         // The slug might differ regarding leading/trailing slashes, be careful.
         // simplePosts slugs are like 'hello-world'
-        
+
         // Let's try to match by finding the one that is part of the URL
-        const path = window.location.pathname;
-        currentIndex = relevantPosts.findIndex(p => path.includes(`/blog/${p.slug}`));
-        
-        if (currentIndex === -1) {
+        const Silian_path = window.location.pathname;
+        Silian_currentIndex = Silian_relevantPosts.findIndex(Silian_p => Silian_path.includes(`/blog/${Silian_p.slug}`));
+
+        if (Silian_currentIndex === -1) {
             // Fallback to all posts if not found in filtered list
-            relevantPosts = simplePosts;
-            currentIndex = relevantPosts.findIndex(p => path.includes(`/blog/${p.slug}`));
+            Silian_relevantPosts = Silian_simplePosts;
+            Silian_currentIndex = Silian_relevantPosts.findIndex(Silian_p => Silian_path.includes(`/blog/${Silian_p.slug}`));
         }
 
-        if (currentIndex !== -1) {
-            const nav = document.getElementById('post-nav');
-            const prevLink = document.getElementById('prev-post');
-            const nextLink = document.getElementById('next-post');
-            
+        if (Silian_currentIndex !== -1) {
+            const Silian_nav = document.getElementById('post-nav');
+            const Silian_prevLink = document.getElementById('prev-post');
+            const Silian_nextLink = document.getElementById('next-post');
+
             // logic: list is sorted by date DESC (newest first).
             // Index 0 is newest.
             // Next post (newer) -> index - 1
             // Prev post (older) -> index + 1
-            
-            const newerPost = relevantPosts[currentIndex - 1];
-            const olderPost = relevantPosts[currentIndex + 1];
 
-            if (newerPost) {
-                prevLink.href = `/blog/${newerPost.slug}/`; // "Previous" in position often means "Newer" or "Left"?
+            const Silian_newerPost = Silian_relevantPosts[Silian_currentIndex - 1];
+            const Silian_olderPost = Silian_relevantPosts[Silian_currentIndex + 1];
+
+            if (Silian_newerPost) {
+                Silian_prevLink.href = `/blog/${Silian_newerPost.slug}/`; // "Previous" in position often means "Newer" or "Left"?
                 // Actually usually "Next" -> Newer, "Prev" -> Older in blog terms?
                 // Or "Next" -> Next in the list (Older)?
                 // Let's stick to standard: Next (Newer/Up), Prev (Older/Down)?
@@ -194,25 +193,25 @@ day: 'numeric',
                 // "Previous Article" usually means the one before (Newer).
                 // Let's use "Newer" / "Older" to be clear, or just position.
                 // Let's assume standard pagination: Index 0, 1, 2. Reading 1. Next is 2 (Older). Prev is 0 (Newer).
-                
-                prevLink.querySelector('.nav-title').textContent = newerPost.title;
-                prevLink.querySelector('.label').textContent = '上一篇 (较新)';
-                prevLink.style.display = 'flex';
+
+                Silian_prevLink.querySelector('.nav-title').textContent = Silian_newerPost.title;
+                Silian_prevLink.querySelector('.label').textContent = '上一篇 (较新)';
+                Silian_prevLink.style.display = 'flex';
             } else {
-                prevLink.style.display = 'none';
+                Silian_prevLink.style.display = 'none';
             }
 
-            if (olderPost) {
-                nextLink.href = `/blog/${olderPost.slug}/`;
-                nextLink.querySelector('.nav-title').textContent = olderPost.title;
-                nextLink.querySelector('.label').textContent = '下一篇 (较旧)';
-                nextLink.style.display = 'flex';
+            if (Silian_olderPost) {
+                Silian_nextLink.href = `/blog/${Silian_olderPost.slug}/`;
+                Silian_nextLink.querySelector('.nav-title').textContent = Silian_olderPost.title;
+                Silian_nextLink.querySelector('.label').textContent = '下一篇 (较旧)';
+                Silian_nextLink.style.display = 'flex';
             } else {
-                nextLink.style.display = 'none';
+                Silian_nextLink.style.display = 'none';
             }
 
-            if (newerPost || olderPost) {
-                nav.style.display = 'flex';
+            if (Silian_newerPost || Silian_olderPost) {
+                Silian_nav.style.display = 'flex';
                 // Maybe add a context label?
                 // nav.setAttribute('data-context', contextLabel);
             }
@@ -267,7 +266,7 @@ margin: 0;
         border-top: 1px solid rgb(var(--gray-light));
         text-align: center;
     }
-    
+
     /* Navigation Styles */
     .post-navigation {
         margin-top: 4rem;
@@ -275,10 +274,10 @@ margin: 0;
         display: flex;
         justify-content: space-between;
         /* background: var(--card-bg); */ /* Removed boxy background */
-        overflow: hidden; 
+        overflow: hidden;
         padding-top: 2rem; /* Add spacing below line */
     }
-    
+
     .nav-item {
         flex: 1;
         display: flex;
@@ -294,7 +293,7 @@ margin: 0;
         /* background: rgba(var(--accent), 0.03); */ /* Removed hover bg */
         opacity: 0.8;
     }
-    
+
     .nav-item.prev {
         /* border-right: 1px solid var(--border-color); */ /* Removed vertical divider */
         text-align: left;
@@ -353,7 +352,7 @@ margin: 0;
         -webkit-box-orient: vertical;
         overflow: hidden;
     }
-    
+
     /* Responsive */
     @media (max-width: 600px) {
         .nav-item .nav-title {
@@ -400,11 +399,11 @@ font-style: italic;
 
 /* Markdown Content Styling - Using :global to target slot content */
 .prose :global(table) {
-    width: auto;             
-    min-width: 60%;          
+    width: auto;
+    min-width: 60%;
     max-width: 100%;
-    margin: 2rem auto;       
-    border-collapse: collapse; 
+    margin: 2rem auto;
+    border-collapse: collapse;
     border-spacing: 0;
     /* No outer border or shadow - Minimalist */
 }
@@ -417,7 +416,7 @@ font-style: italic;
 }
 
 .prose :global(th) {
-    background-color: transparent; 
+    background-color: transparent;
     font-weight: 600;
     color: var(--heading-color);
     border-bottom: 2px solid rgba(0,0,0,0.15); /* Slightly stronger header divider */
@@ -444,14 +443,14 @@ font-style: italic;
     border-bottom-color: rgba(255,255,255,0.1);
 }
 :global(html[data-theme='nord']) .prose :global(tr:hover) td {
-    background-color: rgba(255,255,255,0.02); 
+    background-color: rgba(255,255,255,0.02);
 }
 
 /* Code Block Styling - VS Code Style Reference */
 .prose :global(pre) {
     padding: 1rem;
     border-radius: 6px; /* VS Code rounded corners */
-    border: 1px solid rgba(0,0,0,0.1); 
+    border: 1px solid rgba(0,0,0,0.1);
     font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
     font-size: 0.9em;
     line-height: 1.5;

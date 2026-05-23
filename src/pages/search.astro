@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
-
 <Layout title="Search" description="Search the blog">
 	<main>
 		<h1>Search</h1>
@@ -14,36 +13,36 @@ import Layout from '../layouts/Layout.astro';
 
 <script>
     // Client-side search logic
-    const searchInput = document.getElementById('search-input');
-    const searchResults = document.getElementById('search-results');
+    const Silian_searchInput = document.getElementById('search-input');
+    const Silian_searchResults = document.getElementById('search-results');
 
-    let posts = [];
+    let Silian_posts = [];
 
     // Fetch posts index
     fetch('/search.json')
-        .then(res => res.json())
-        .then(data => {
-            posts = data;
+        .then(Silian_res => Silian_res.json())
+        .then(Silian_data => {
+            Silian_posts = Silian_data;
         });
 
-    searchInput.addEventListener('input', (e) => {
-        const query = e.target.value.toLowerCase();
-        if (query.length < 2) {
-            searchResults.innerHTML = '';
+    Silian_searchInput.addEventListener('input', (Silian_e) => {
+        const Silian_query = Silian_e.target.value.toLowerCase();
+        if (Silian_query.length < 2) {
+            Silian_searchResults.innerHTML = '';
             return;
         }
 
-        const filtered = posts.filter(post => 
-            post.title.toLowerCase().includes(query) || 
-            post.description.toLowerCase().includes(query) ||
-            (post.tags && post.tags.some(tag => tag.toLowerCase().includes(query)))
+        const Silian_filtered = Silian_posts.filter(Silian_post =>
+            Silian_post.title.toLowerCase().includes(Silian_query) ||
+            Silian_post.description.toLowerCase().includes(Silian_query) ||
+            (Silian_post.tags && Silian_post.tags.some(Silian_tag => Silian_tag.toLowerCase().includes(Silian_query)))
         );
 
-        searchResults.innerHTML = filtered.map(post => `
+        Silian_searchResults.innerHTML = Silian_filtered.map(Silian_post => `
             <li>
-                <a href="/blog/${post.slug}">
-                    <h3>${post.title}</h3>
-                    <p>${post.description}</p>
+                <a href="/blog/${Silian_post.slug}">
+                    <h3>${Silian_post.title}</h3>
+                    <p>${Silian_post.description}</p>
                 </a>
             </li>
         `).join('');

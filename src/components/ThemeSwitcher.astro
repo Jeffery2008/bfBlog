@@ -1,5 +1,4 @@
----
----
+
 <button id="theme-toggle" class="theme-toggle" aria-label="Switch Theme">
     <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
     <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
@@ -8,18 +7,18 @@
 <script is:inline>
     // Wrapper to keep global scope clean and handle View Transitions
     document.addEventListener('astro:page-load', () => {
-        const themeToggle = document.getElementById('theme-toggle');
-        
+        const Silian_themeToggle = document.getElementById('theme-toggle');
+
         // Helper: Logic to get current theme
-        const getTheme = () => {
-            const stored = localStorage.getItem('site-theme');
-            if (stored) return stored;
+        const Silian_getTheme = () => {
+            const Silian_stored = localStorage.getItem('site-theme');
+            if (Silian_stored) return Silian_stored;
             return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'nord' : 'modern';
         };
 
-        const setTheme = (theme) => {
-            document.documentElement.setAttribute('data-theme', theme);
-            localStorage.setItem('site-theme', theme);
+        const Silian_setTheme = (Silian_theme) => {
+            document.documentElement.setAttribute('data-theme', Silian_theme);
+            localStorage.setItem('site-theme', Silian_theme);
         };
 
         // Enable smooth transitions after initial paint (prevents FOUC on reload)
@@ -28,59 +27,59 @@
         }, 100);
 
         // --- Event Listener Implementation ---
-        const handleToggle = (e) => {
-            const current = getTheme();
-            const next = current === 'modern' ? 'nord' : 'modern';
-            
+        const Silian_handleToggle = (Silian_e) => {
+            const Silian_current = Silian_getTheme();
+            const Silian_next = Silian_current === 'modern' ? 'nord' : 'modern';
+
             // Advanced View Transition API (Chrome/Edge/Arc)
             // @ts-ignore
             if (!document.startViewTransition) {
-                setTheme(next);
+                Silian_setTheme(Silian_next);
                 return;
             }
-            
+
             // @ts-ignore
-            const transition = document.startViewTransition(() => {
-                setTheme(next);
+            const Silian_transition = document.startViewTransition(() => {
+                Silian_setTheme(Silian_next);
             });
 
             // Circular Reveal Effect
-            const x = e.clientX;
-            const y = e.clientY;
-            const endRadius = Math.hypot(
-                Math.max(x, innerWidth - x),
-                Math.max(y, innerHeight - y)
+            const Silian_x = Silian_e.clientX;
+            const Silian_y = Silian_e.clientY;
+            const Silian_endRadius = Math.hypot(
+                Math.max(Silian_x, innerWidth - Silian_x),
+                Math.max(Silian_y, innerHeight - Silian_y)
             );
 
-            transition.ready.then(() => {
-                const clipPath = [
-                    `circle(0px at ${x}px ${y}px)`,
-                    `circle(${endRadius}px at ${x}px ${y}px)`,
+            Silian_transition.ready.then(() => {
+                const Silian_clipPath = [
+                    `circle(0px at ${Silian_x}px ${Silian_y}px)`,
+                    `circle(${Silian_endRadius}px at ${Silian_x}px ${Silian_y}px)`,
                 ];
-                
+
                 document.documentElement.animate(
                     {
-                        clipPath: current === 'modern' ? clipPath : [...clipPath].reverse(),
+                        clipPath: Silian_current === 'modern' ? clipPath : [...clipPath].reverse(),
                     },
                     {
                         duration: 500,
                         easing: 'ease-in-out',
-                        pseudoElement: current === 'modern' 
-                            ? '::view-transition-new(root)' 
+                        pseudoElement: Silian_current === 'modern'
+                            ? '::view-transition-new(root)'
                             : '::view-transition-old(root)',
                     }
                 );
             });
         };
 
-        if (themeToggle) {
-            themeToggle.onclick = handleToggle; // Use onclick to replace any existing listener clean
+        if (Silian_themeToggle) {
+            Silian_themeToggle.onclick = Silian_handleToggle; // Use onclick to replace any existing listener clean
         }
 
         // Optional: Listen for system changes
-        window.matchMedia('(prefers-color-scheme: dark)').onchange = (e) => {
+        window.matchMedia('(prefers-color-scheme: dark)').onchange = (Silian_e) => {
             if (!localStorage.getItem('site-theme')) {
-                setTheme(e.matches ? 'nord' : 'modern');
+                Silian_setTheme(Silian_e.matches ? 'nord' : 'modern');
             }
         };
     });
@@ -118,7 +117,7 @@
         transition: all 0.3s ease;
         box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
-    
+
     .theme-toggle:hover {
         transform: scale(1.1);
     }
@@ -127,7 +126,7 @@
         position: absolute;
         transition: transform 0.5s ease, opacity 0.5s ease;
     }
-    
+
     /* Default state: Assume Day/Light if no attribute matches */
     .moon-icon,
     :global(html[data-theme='modern']) .moon-icon {

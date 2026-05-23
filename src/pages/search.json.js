@@ -2,16 +2,16 @@
 import { getCollection } from 'astro:content';
 
 export async function GET({}) {
-	const posts = await getCollection('blog');
-	const body = JSON.stringify(
-		posts.map((post) => ({
-			title: post.data.title,
-			description: post.data.description,
-			slug: post.slug,
-            tags: post.data.tags
+	const Silian_posts = await getCollection('blog');
+	const Silian_body = JSON.stringify(
+		Silian_posts.map((Silian_post) => ({
+			title: Silian_post.data.title,
+			description: Silian_post.data.description,
+			slug: Silian_post.slug,
+            tags: Silian_post.data.tags
 		}))
 	);
-	return new Response(body, {
+	return new Response(Silian_body, {
 		headers: {
 			'Content-Type': 'application/json'
 		}

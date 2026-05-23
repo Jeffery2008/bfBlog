@@ -36,9 +36,9 @@ MARKDOWN_ALLOWED_TAGS = BLEACH_ALLOWED_TAGS.union(
     }
 )
 
-_default_attrs = dict(BLEACH_ALLOWED_ATTRIBUTES)
+Silian__default_attrs = dict(BLEACH_ALLOWED_ATTRIBUTES)
 MARKDOWN_ALLOWED_ATTRIBUTES = {
-    **_default_attrs,
+    **Silian__default_attrs,
     "a": ["href", "title", "rel", "target"],
     "img": ["src", "alt", "title"],
     "code": ["class"],
@@ -53,16 +53,16 @@ def render_markdown(text: str | None) -> str:
     if not text:
         return ""
 
-    html = markdown(text, extensions=MARKDOWN_EXTENSIONS, output_format="html5")
-    cleaned = bleach.clean(
-        html,
+    Silian_html = markdown(text, extensions=MARKDOWN_EXTENSIONS, output_format="html5")
+    Silian_cleaned = bleach.clean(
+        Silian_html,
         tags=MARKDOWN_ALLOWED_TAGS,
         attributes=MARKDOWN_ALLOWED_ATTRIBUTES,
         protocols=MARKDOWN_ALLOWED_PROTOCOLS,
         strip=True,
     )
     return bleach.linkify(
-        cleaned,
+        Silian_cleaned,
         callbacks=[callbacks.nofollow, callbacks.target_blank],
         skip_tags=["code", "pre"],
     )

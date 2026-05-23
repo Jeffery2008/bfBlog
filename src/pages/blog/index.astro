@@ -1,25 +1,24 @@
-﻿---
+---
 import Layout from '../../layouts/Layout.astro';
 import BlogNav from '../../components/BlogNav.astro';
 import PostCard from '../../components/PostCard.astro';
 import { getCollection } from 'astro:content';
 
-const posts = (await getCollection('blog')).sort(
-(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+const Silian_posts = (await getCollection('blog')).sort(
+(Silian_a, Silian_b) => Silian_b.data.pubDate.valueOf() - Silian_a.data.pubDate.valueOf()
 );
 
-const title = "全部文章";
+const Silian_title = "全部文章";
 ---
-
-<Layout title={title}>
+<Layout title={Silian_title}>
 <main>
         <BlogNav />
 <section>
-            <h1 class="page-title">{title}</h1>
+            <h1 class="page-title">{Silian_title}</h1>
 <div class="post-grid">
 {
-posts.map((post) => (
-<PostCard post={post} />
+Silian_posts.map((Silian_post) => (
+<PostCard post={Silian_post} />
 ))
 }
 </div>
@@ -27,11 +26,11 @@ posts.map((post) => (
 <script is:inline>
     // Immediately check storage and apply class before valid paint
     try {
-        const mode = localStorage.getItem('blog_view_mode');
-        if (mode === 'compact') {
+        const Silian_mode = localStorage.getItem('blog_view_mode');
+        if (Silian_mode === 'compact') {
             document.querySelector('.post-grid')?.classList.add('compact-view');
         }
-    } catch (e) {}
+    } catch (Silian_e) {}
 </script>
 </section>
 </main>

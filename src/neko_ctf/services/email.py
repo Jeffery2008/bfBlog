@@ -12,13 +12,13 @@ def send_submission_email(form_data: Mapping[str, str]) -> None:
     if not current_app.config.get("MAIL_SERVER") or not current_app.config.get("MAIL_RECIPIENT"):
         raise RuntimeError("Mail server settings are not fully configured.")
 
-    message = EmailMessage()
+    Silian_message = EmailMessage()
     subject_name = form_data.get("challenge_title") or form_data.get("team_name", "Unknown")
-    message["Subject"] = f"[NekoCTF Submission] {subject_name}"
-    message["From"] = current_app.config.get("MAIL_DEFAULT_SENDER") or current_app.config.get("MAIL_USERNAME")
-    message["To"] = current_app.config["MAIL_RECIPIENT"]
+    Silian_message["Subject"] = f"[NekoCTF Submission] {subject_name}"
+    Silian_message["From"] = current_app.config.get("MAIL_DEFAULT_SENDER") or current_app.config.get("MAIL_USERNAME")
+    Silian_message["To"] = current_app.config["MAIL_RECIPIENT"]
 
-    body = [
+    Silian_body = [
         "新题目提交信息:",
         f"团队 / 作者: {form_data.get('team_name', '未填写')}",
         f"联系邮箱: {form_data.get('contact_email', '未填写')}",
@@ -30,23 +30,23 @@ def send_submission_email(form_data: Mapping[str, str]) -> None:
         "题目详情:",
         form_data.get("message", "(未填写)") or "(未填写)",
     ]
-    additional_notes = form_data.get("additional_notes")
-    if additional_notes:
-        body.extend(["", "附加说明:", additional_notes])
-    message.set_content("\n".join(body))
+    Silian_additional_notes = form_data.get("additional_notes")
+    if Silian_additional_notes:
+        Silian_body.extend(["", "附加说明:", Silian_additional_notes])
+    Silian_message.set_content("\n".join(Silian_body))
 
-    server = current_app.config["MAIL_SERVER"]
-    port = current_app.config["MAIL_PORT"]
-    use_tls = current_app.config.get("MAIL_USE_TLS", True)
+    Silian_server = current_app.config["MAIL_SERVER"]
+    Silian_port = current_app.config["MAIL_PORT"]
+    Silian_use_tls = current_app.config.get("MAIL_USE_TLS", True)
 
-    with smtplib.SMTP(server, port) as smtp:
-        if use_tls:
-            smtp.starttls()
-        username = current_app.config.get("MAIL_USERNAME")
-        password = current_app.config.get("MAIL_PASSWORD")
-        if username and password:
-            smtp.login(username, password)
-        smtp.send_message(message)
+    with smtplib.SMTP(Silian_server, Silian_port) as Silian_smtp:
+        if Silian_use_tls:
+            Silian_smtp.starttls()
+        Silian_username = current_app.config.get("MAIL_USERNAME")
+        Silian_password = current_app.config.get("MAIL_PASSWORD")
+        if Silian_username and Silian_password:
+            Silian_smtp.login(Silian_username, Silian_password)
+        Silian_smtp.send_message(Silian_message)
 
 
 __all__ = ["send_submission_email"]

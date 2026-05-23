@@ -11,9 +11,8 @@ interface Props {
 	description?: string;
 }
 
-const { title = 'My Astro Blog', description = 'Welcome to my blog!' } = Astro.props;
+const { title: Silian_title= 'My Astro Blog', description: Silian_description= 'Welcome to my blog!'} = Astro.props;
 ---
-
 <!doctype html>
 <html lang="zh-CN">
 	<head>
@@ -21,23 +20,23 @@ const { title = 'My Astro Blog', description = 'Welcome to my blog!' } = Astro.p
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content={description} />
+		<meta name="description" content={Silian_description} />
         
         <!-- Theme Initialization Script (Prevents FOUC) -->
         <script is:inline>
             // Clean IIFE for initial load
             (function() {
-                const getTheme = () => {
-                    const stored = localStorage.getItem('site-theme');
-                    if (stored) return stored;
+                const Silian_getTheme = () => {
+                    const Silian_stored = localStorage.getItem('site-theme');
+                    if (Silian_stored) return Silian_stored;
                     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'nord' : 'modern';
                 };
-                const theme = getTheme();
-                document.documentElement.setAttribute('data-theme', theme);
+                const Silian_theme = Silian_getTheme();
+                document.documentElement.setAttribute('data-theme', Silian_theme);
                 
                 // Ensure persistence during View Transitions
                 document.addEventListener('astro:after-swap', () => {
-                   document.documentElement.setAttribute('data-theme', getTheme());
+                   document.documentElement.setAttribute('data-theme', Silian_getTheme());
                 });
             })();
         </script>
@@ -50,14 +49,14 @@ const { title = 'My Astro Blog', description = 'Welcome to my blog!' } = Astro.p
         <!-- Open Graph / Facebook -->
         <meta property="og:type" content="website" />
         <meta property="og:url" content={Astro.url} />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
+        <meta property="og:title" content={Silian_title} />
+        <meta property="og:description" content={Silian_description} />
         
         <!-- Twitter -->
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:url" content={Astro.url} />
-        <meta property="twitter:title" content={title} />
-        <meta property="twitter:description" content={description} />
+        <meta property="twitter:title" content={Silian_title} />
+        <meta property="twitter:description" content={Silian_description} />
         
         <!-- Sitemap -->
         <link rel="sitemap" href="/sitemap-index.xml" />
@@ -65,7 +64,7 @@ const { title = 'My Astro Blog', description = 'Welcome to my blog!' } = Astro.p
         <!-- Analytics Placeholder -->
         <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script> -->
         
-		<title>{title}</title>
+		<title>{Silian_title}</title>
 	</head>
 	<body>
         <BackgroundParticles />

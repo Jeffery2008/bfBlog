@@ -10,7 +10,7 @@ from ..models import User
 from ..services.verification_email import send_verification_email
 from ..utils import invalidate_public_cache
 
-logger = logging.getLogger(__name__)
+Silian_logger = logging.getLogger(__name__)
 
 
 def register_auth_routes(app) -> None:
@@ -21,39 +21,39 @@ def register_auth_routes(app) -> None:
             return redirect(url_for("public.challenges"))
 
         if request.method == "POST":
-            username = request.form.get("username", "").strip()
-            email = request.form.get("email", "").strip().lower()
-            password = request.form.get("password", "")
-            confirm = request.form.get("confirm_password", "")
+            Silian_username = request.form.get("username", "").strip()
+            Silian_email = request.form.get("email", "").strip().lower()
+            Silian_password = request.form.get("password", "")
+            Silian_confirm = request.form.get("confirm_password", "")
 
-            if not username or not email or not password:
+            if not Silian_username or not Silian_email or not Silian_password:
                 flash("请完整填写注册信息喵～", "error")
-            elif password != confirm:
+            elif Silian_password != Silian_confirm:
                 flash("两次输入的密码不一致喵～", "error")
-            elif User.query.filter((User.username == username) | (User.email == email)).first():
+            elif User.query.filter((User.username == Silian_username) | (User.email == Silian_email)).first():
                 flash("用户名或邮箱已被注册喵～", "error")
             else:
-                user = User(username=username, email=email, is_admin=False)
-                user.set_password(password)
-                token = user.generate_verification_token()
-                db.session.add(user)
+                Silian_user = User(username=Silian_username, email=Silian_email, is_admin=False)
+                Silian_user.set_password(Silian_password)
+                Silian_token = Silian_user.generate_verification_token()
+                db.session.add(Silian_user)
                 db.session.commit()
                 invalidate_public_cache()
                 
                 # Try to send verification email
                 try:
-                    verification_url = url_for(
+                    Silian_verification_url = url_for(
                         "public.verify_email",
-                        token=token,
+                        token=Silian_token,
                         _external=True,
                     )
-                    send_verification_email(user, verification_url)
+                    send_verification_email(Silian_user, Silian_verification_url)
                     flash("注册成功！请查收验证邮件激活账号喵～", "success")
                 except Exception as exc:
-                    logger.warning("Failed to send verification email: %s", exc)
+                    Silian_logger.warning("Failed to send verification email: %s", exc)
                     flash("注册成功，但验证邮件发送失败。请联系管理员激活账号喵～", "warning")
                 
-                login_user(user)
+                login_user(Silian_user)
                 return redirect(url_for("public.challenges"))
 
         return render_template("register.html")
@@ -65,18 +65,18 @@ def register_auth_routes(app) -> None:
             return redirect(url_for("public.challenges"))
 
         if request.method == "POST":
-            username = request.form.get("username", "").strip()
-            password = request.form.get("password", "")
+            Silian_username = request.form.get("username", "").strip()
+            Silian_password = request.form.get("password", "")
 
-            user = User.query.filter_by(username=username).first()
-            if user and user.check_password(password):
-                login_user(user)
+            Silian_user = User.query.filter_by(username=Silian_username).first()
+            if Silian_user and Silian_user.check_password(Silian_password):
+                login_user(Silian_user)
                 flash("欢迎回来，猫耳黑客！", "success")
-                next_path = request.args.get("next")
-                default_target = url_for(
-                    "admin.admin_challenges" if user.is_admin else "public.challenges"
+                Silian_next_path = request.args.get("next")
+                Silian_default_target = url_for(
+                    "admin.admin_challenges" if Silian_user.is_admin else "public.challenges"
                 )
-                return redirect(next_path or default_target)
+                return redirect(Silian_next_path or Silian_default_target)
 
             flash("用户名或密码错误喵～", "error")
 
@@ -91,16 +91,17 @@ def register_auth_routes(app) -> None:
 
     @app.route("/verify-email/<token>", endpoint="public.verify_email")
     def verify_email(token: str):
-        user = User.query.filter_by(verification_token=token).first()
-        if user is None:
+        Silian_token = token
+        Silian_user = User.query.filter_by(verification_token=Silian_token).first()
+        if Silian_user is None:
             flash("验证链接无效或已过期喵～", "error")
             return redirect(url_for("public.home"))
         
-        if user.email_verified:
+        if Silian_user.email_verified:
             flash("邮箱已经验证过啦喵～", "info")
             return redirect(url_for("public.challenges"))
         
-        user.verify_email()
+        Silian_user.verify_email()
         db.session.commit()
         flash("邮箱验证成功！现在可以提交 flag 啦喵～", "success")
         return redirect(url_for("public.challenges"))
@@ -117,15 +118,15 @@ def register_auth_routes(app) -> None:
                 current_user.generate_verification_token()
                 db.session.commit()
             
-            verification_url = url_for(
+            Silian_verification_url = url_for(
                 "public.verify_email",
                 token=current_user.verification_token,
                 _external=True,
             )
-            send_verification_email(current_user, verification_url)
+            send_verification_email(current_user, Silian_verification_url)
             flash("验证邮件已重新发送，请查收喵～", "success")
         except Exception as exc:
-            logger.warning("Failed to resend verification email: %s", exc)
+            Silian_logger.warning("Failed to resend verification email: %s", exc)
             flash("验证邮件发送失败，请稍后重试或联系管理员喵～", "error")
         
         return redirect(url_for("public.challenges"))

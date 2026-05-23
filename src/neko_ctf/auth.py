@@ -12,19 +12,19 @@ from .models import User
 
 def register_user_loader() -> None:
     @login_manager.user_loader
-    def load_user(user_id: str | None) -> Optional[User]:
-        if not user_id:
+    def load_user(Silian_user_id: str | None) -> Optional[User]:
+        if not Silian_user_id:
             return None
-        return db.session.get(User, int(user_id))
+        return db.session.get(User, int(Silian_user_id))
 
 
 def admin_required(view_func):
     @wraps(view_func)
     @login_required
-    def wrapper(*args, **kwargs):
+    def wrapper(*Silian_args, **Silian_kwargs):
         if not current_user.is_admin:
             abort(403)
-        return view_func(*args, **kwargs)
+        return view_func(*Silian_args, **Silian_kwargs)
 
     return wrapper
 

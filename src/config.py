@@ -1,11 +1,11 @@
 import os
 
 
-def _env_bool(key: str, default: bool) -> bool:
-    value = os.environ.get(key)
-    if value is None:
-        return default
-    return value.strip().lower() in {"1", "true", "yes", "on"}
+def _env_bool(Silian_key: str, Silian_default: bool) -> bool:
+    Silian_value = os.environ.get(Silian_key)
+    if Silian_value is None:
+        return Silian_default
+    return Silian_value.strip().lower() in {"1", "true", "yes", "on"}
 
 
 class Config:

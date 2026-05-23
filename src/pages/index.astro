@@ -4,12 +4,11 @@ import PostCard from '../components/PostCard.astro';
 import VisitorWidgets from '../components/VisitorWidgets.astro';
 import { getCollection } from 'astro:content';
 
-const posts = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+const Silian_posts = (await getCollection('blog')).sort(
+	(Silian_a, Silian_b) => Silian_b.data.pubDate.valueOf() - Silian_a.data.pubDate.valueOf()
 );
-const latestPosts = posts.slice(0, 3);
+const Silian_latestPosts = Silian_posts.slice(0, 3);
 ---
-
 <Layout>
 	<main>
         
@@ -36,8 +35,8 @@ const latestPosts = posts.slice(0, 3);
             </div>
             
             <div class="posts-list">
-                {latestPosts.map((post) => (
-                    <PostCard post={post} />
+                {Silian_latestPosts.map((Silian_post) => (
+                    <PostCard post={Silian_post} />
                 ))}
             </div>
         </section>

@@ -1,7 +1,6 @@
 ---
-const today = new Date();
+const Silian_today = new Date();
 ---
-
 <footer>
     <div class="footer-left">
         <div class="social-links">
@@ -18,7 +17,7 @@ const today = new Date();
             </a>
         </div>
         <div class="copyright">
-            &copy; {today.getFullYear()} BFladderbean. <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener noreferrer">MIT License</a>.
+            &copy; {Silian_today.getFullYear()} BFladderbean. <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener noreferrer">MIT License</a>.
         </div>
     </div>
 
@@ -374,53 +373,53 @@ const today = new Date();
 <script>
     document.addEventListener('astro:page-load', () => {
         // --- Drawer Logic ---
-        const trigger = document.getElementById('status-trigger');
-        const drawer = document.getElementById('status-drawer');
-        const overlay = document.getElementById('status-overlay');
-        const closeBtn = document.getElementById('close-drawer');
+        const Silian_trigger = document.getElementById('status-trigger');
+        const Silian_drawer = document.getElementById('status-drawer');
+        const Silian_overlay = document.getElementById('status-overlay');
+        const Silian_closeBtn = document.getElementById('close-drawer');
         
         function openDrawer() {
-            if (drawer) drawer.classList.add('active');
-            if (overlay) overlay.classList.add('active');
+            if (Silian_drawer) Silian_drawer.classList.add('active');
+            if (Silian_overlay) Silian_overlay.classList.add('active');
             document.body.style.overflow = 'hidden'; 
         }
         
         function closeDrawerAction() {
-            if (drawer) drawer.classList.remove('active');
-            if (overlay) overlay.classList.remove('active');
+            if (Silian_drawer) Silian_drawer.classList.remove('active');
+            if (Silian_overlay) Silian_overlay.classList.remove('active');
             document.body.style.overflow = '';
         }
         
-        if (trigger) trigger.addEventListener('click', openDrawer);
-        if (closeBtn) closeBtn.addEventListener('click', closeDrawerAction);
-        if (overlay) overlay.addEventListener('click', closeDrawerAction);
+        if (Silian_trigger) Silian_trigger.addEventListener('click', openDrawer);
+        if (Silian_closeBtn) Silian_closeBtn.addEventListener('click', closeDrawerAction);
+        if (Silian_overlay) Silian_overlay.addEventListener('click', closeDrawerAction);
 
         // --- Fetch Data ---
         fetch('https://status-api.fannbryan.workers.dev/')
-            .then(response => response.json())
-            .then(data => {
-                const appEl = document.getElementById('status-app');
+            .then(Silian_response => Silian_response.json())
+            .then(Silian_data => {
+                const Silian_appEl = document.getElementById('status-app');
                 // Check if element exists (in case of page transitions or errors)
-                if (!appEl) return;
+                if (!Silian_appEl) return;
 
-                appEl.textContent = data.app;
+                Silian_appEl.textContent = Silian_data.app;
                 
                 // Note: The key in the JSON might have a trailing space based on the request: "battery "
                 // We handle "battery " or "battery"
-                const battery = data['battery '] || data['battery'] || '--';
-                document.getElementById('status-battery').textContent = '电量: ' + battery.trim() + '%';
+                const Silian_battery = Silian_data['battery '] || Silian_data['battery'] || '--';
+                document.getElementById('status-battery').textContent = '电量: ' + Silian_battery.trim() + '%';
                 
                 // Wifi display logic: Only Connected/Not Connected
-                const isConnected = data.wifi && data.wifi !== 'Not Connected' && data.wifi !== '';
-                document.getElementById('status-wifi').textContent = isConnected ? 'Wi-Fi 已连接' : 'Wi-Fi 未连接';
+                const Silian_isConnected = Silian_data.wifi && Silian_data.wifi !== 'Not Connected' && Silian_data.wifi !== '';
+                document.getElementById('status-wifi').textContent = Silian_isConnected ? 'Wi-Fi 已连接' : 'Wi-Fi 未连接';
                 
-                document.getElementById('status-city').textContent = data.city;
-                document.getElementById('status-model').textContent = data.model;
+                document.getElementById('status-city').textContent = Silian_data.city;
+                document.getElementById('status-model').textContent = Silian_data.model;
             })
-            .catch(err => {
-                console.error('Error fetching status:', err);
-                const appEl = document.getElementById('status-app');
-                if (appEl) appEl.textContent = 'Offline';
+            .catch(Silian_err => {
+                console.error('Error fetching status:', Silian_err);
+                const Silian_appEl = document.getElementById('status-app');
+                if (Silian_appEl) Silian_appEl.textContent = 'Offline';
             });
     });
 </script>

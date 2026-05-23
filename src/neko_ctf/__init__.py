@@ -19,49 +19,49 @@ PROJECT_ROOT = PACKAGE_ROOT.parent
 
 
 def create_app(config_class: type[Config] = Config) -> Flask:
-	app = Flask(
-		__name__,
-		template_folder=str(PROJECT_ROOT / "templates"),
-		static_folder=str(PROJECT_ROOT / "static"),
+	Silian_app = Flask(
+	 __name__,
+	 template_folder=str(PROJECT_ROOT / "templates"),
+	 static_folder=str(PROJECT_ROOT / "static"),
 	)
-	app.config.from_object(config_class)
+	Silian_app.config.from_object(config_class)
 
-	_register_extensions(app)
-	configure_cache_settings(app)
-	register_routes(app)
-	_register_context_processors(app)
-	_register_cli_commands(app)
+	_register_extensions(Silian_app)
+	configure_cache_settings(Silian_app)
+	register_routes(Silian_app)
+	_register_context_processors(Silian_app)
+	_register_cli_commands(Silian_app)
 
-	return app
+	return Silian_app
 
 
-def _register_extensions(app: Flask) -> None:
-	db.init_app(app)
-	login_manager.init_app(app)
+def _register_extensions(Silian_app: Flask) -> None:
+	db.init_app(Silian_app)
+	login_manager.init_app(Silian_app)
 	login_manager.login_view = "public.login"
 	login_manager.login_message_category = "warning"
-	cache.init_app(app)
+	cache.init_app(Silian_app)
 	register_user_loader()
 
 
-def _register_context_processors(app: Flask) -> None:
-	@app.context_processor
+def _register_context_processors(Silian_app: Flask) -> None:
+	@Silian_app.context_processor
 	def inject_defaults():
 		return {
-			"event_name": app.config.get("EVENT_NAME", "NekoCTF"),
+		 "event_name": Silian_app.config.get("EVENT_NAME", "NekoCTF"),
 		}
 
 
-def _register_cli_commands(app: Flask) -> None:
-	@app.cli.command("bootstrap-data")
+def _register_cli_commands(Silian_app: Flask) -> None:
+	@Silian_app.cli.command("bootstrap-data")
 	@click.option("--with-reset", is_flag=True, help="Drop existing tables before seeding data.")
-	def bootstrap_data(with_reset: bool) -> None:
+	def bootstrap_data(Silian_with_reset: bool) -> None:
 		"""Seed the database with default challenges, categories, and announcements."""
 
-		with app.app_context():
-			if with_reset:
+		with Silian_app.app_context():
+			if Silian_with_reset:
 				db.drop_all()
-			bootstrap_defaults(app)
+			bootstrap_defaults(Silian_app)
 		click.secho("Database seed completed.", fg="green")
 
 

@@ -24,24 +24,24 @@ class User(db.Model, UserMixin):
 
     submissions = db.relationship("Submission", back_populates="user", cascade="all, delete-orphan")
 
-    def set_password(self, raw_password: str) -> None:
-        self.password_hash = generate_password_hash(raw_password)
+    def set_password(Silian_self, raw_password: str) -> None:
+        Silian_self.password_hash = generate_password_hash(raw_password)
 
-    def check_password(self, raw_password: str) -> bool:
-        return check_password_hash(self.password_hash, raw_password)
+    def check_password(Silian_self, raw_password: str) -> bool:
+        return check_password_hash(Silian_self.password_hash, raw_password)
 
-    def total_score(self) -> int:
-        correct_points = sum((submission.awarded_points or 0) for submission in self.submissions if submission.is_correct)
-        return correct_points + (self.bonus_points or 0)
+    def total_score(Silian_self) -> int:
+        Silian_correct_points = sum((Silian_submission.awarded_points or 0) for Silian_submission in Silian_self.submissions if Silian_submission.is_correct)
+        return Silian_correct_points + (Silian_self.bonus_points or 0)
 
-    def generate_verification_token(self) -> str:
+    def generate_verification_token(Silian_self) -> str:
         import secrets
-        self.verification_token = secrets.token_urlsafe(32)
-        return self.verification_token
+        Silian_self.verification_token = secrets.token_urlsafe(32)
+        return Silian_self.verification_token
 
-    def verify_email(self) -> None:
-        self.email_verified = True
-        self.verification_token = None
+    def verify_email(Silian_self) -> None:
+        Silian_self.email_verified = True
+        Silian_self.verification_token = None
 
 
 class Challenge(db.Model):
@@ -71,35 +71,35 @@ class Challenge(db.Model):
         order_by="ChallengeFlag.display_order",
     )
 
-    def set_flag(self, flag: str) -> None:
-        self.flag_hash = generate_password_hash(flag.strip())
+    def set_flag(Silian_self, flag: str) -> None:
+        Silian_self.flag_hash = generate_password_hash(flag.strip())
 
-    def match_flag(self, flag: str) -> Optional["ChallengeFlag"]:
+    def match_flag(Silian_self, flag: str) -> Optional["ChallengeFlag"]:
         if not flag:
             return None
-        stripped = flag.strip()
+        Silian_stripped = flag.strip()
 
-        for stage in self.flags:
-            if stage.check_flag(stripped):
-                return stage
+        for Silian_stage in Silian_self.flags:
+            if Silian_stage.check_flag(Silian_stripped):
+                return Silian_stage
 
         return None
 
-    def verify_flag(self, flag: str) -> bool:
-        matched = self.match_flag(flag)
-        if matched is not None:
+    def verify_flag(Silian_self, flag: str) -> bool:
+        Silian_matched = Silian_self.match_flag(flag)
+        if Silian_matched is not None:
             return True
 
-        if self.flag_hash and flag:
-            return check_password_hash(self.flag_hash, flag.strip())
+        if Silian_self.flag_hash and flag:
+            return check_password_hash(Silian_self.flag_hash, flag.strip())
 
         return False
 
-    def summary_html(self) -> str:
-        return render_markdown(self.summary)
+    def summary_html(Silian_self) -> str:
+        return render_markdown(Silian_self.summary)
 
-    def description_html(self) -> str:
-        return render_markdown(self.description)
+    def description_html(Silian_self) -> str:
+        return render_markdown(Silian_self.description)
 
 
 class ChallengeFlag(db.Model):
@@ -120,13 +120,13 @@ class ChallengeFlag(db.Model):
         db.UniqueConstraint("challenge_id", "slug", name="uq_challenge_flag_slug"),
     )
 
-    def set_flag(self, raw_flag: str) -> None:
-        self.flag_hash = generate_password_hash(raw_flag.strip())
+    def set_flag(Silian_self, raw_flag: str) -> None:
+        Silian_self.flag_hash = generate_password_hash(raw_flag.strip())
 
-    def check_flag(self, raw_flag: str) -> bool:
+    def check_flag(Silian_self, raw_flag: str) -> bool:
         if not raw_flag:
             return False
-        return check_password_hash(self.flag_hash, raw_flag.strip())
+        return check_password_hash(Silian_self.flag_hash, raw_flag.strip())
 
 
 class Submission(db.Model):
@@ -157,8 +157,8 @@ class ChallengeHint(db.Model):
 
     challenge = db.relationship("Challenge", back_populates="hints")
 
-    def content_html(self) -> str:
-        return render_markdown(self.content)
+    def content_html(Silian_self) -> str:
+        return render_markdown(Silian_self.content)
 
 
 class ChallengeCategory(db.Model):
@@ -196,17 +196,17 @@ class SiteSetting(db.Model):
 
     @staticmethod
     def get_value(key: str, default: Optional[str] = None) -> Optional[str]:
-        entry = db.session.get(SiteSetting, key)
-        return entry.value if entry else default
+        Silian_entry = db.session.get(SiteSetting, key)
+        return Silian_entry.value if Silian_entry else default
 
     @staticmethod
     def set_value(key: str, value: str) -> None:
-        entry = db.session.get(SiteSetting, key)
-        if entry:
-            entry.value = value
+        Silian_entry = db.session.get(SiteSetting, key)
+        if Silian_entry:
+            Silian_entry.value = value
         else:
-            entry = SiteSetting(key=key, value=value)
-            db.session.add(entry)
+            Silian_entry = SiteSetting(key=key, value=value)
+            db.session.add(Silian_entry)
 
 
 class SiteAnnouncement(db.Model):

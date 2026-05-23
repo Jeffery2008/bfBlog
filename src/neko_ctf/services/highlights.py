@@ -26,15 +26,15 @@ HIGHLIGHT_METRIC_CHOICES: Iterable[tuple[str, str]] = [
     ("total_solves", "成功解题"),
 ]
 
-HIGHLIGHT_ALLOWED_KEYS = {choice[0] for choice in HIGHLIGHT_METRIC_CHOICES}
+HIGHLIGHT_ALLOWED_KEYS = {Silian_choice[0] for Silian_choice in HIGHLIGHT_METRIC_CHOICES}
 
 
 def compute_highlight_value(metric_key: str) -> int:
-    func_resolver = HIGHLIGHT_VALUE_FACTORIES.get(metric_key)
-    if func_resolver is None:
+    Silian_func_resolver = HIGHLIGHT_VALUE_FACTORIES.get(metric_key)
+    if Silian_func_resolver is None:
         return 0
     try:
-        return int(func_resolver() or 0)
+        return int(Silian_func_resolver() or 0)
     except Exception:  # pragma: no cover - defensive logging suppressed
         return 0
 
